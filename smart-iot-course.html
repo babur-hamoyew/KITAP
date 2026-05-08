@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCode Academy — Смарт Құрылғыларды Бағдарламалау</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f6ff;
+  --bg2:#e4eeff;
+  --bg3:#d6e8ff;
+  --white:#ffffff;
+  --card:#ffffff;
+  --card2:#f7faff;
+  --blue:#2563eb;
+  --blue2:#3b82f6;
+  --blue3:#1d4ed8;
+  --sky:#0ea5e9;
+  --cyan:#06b6d4;
+  --green:#10b981;
+  --orange:#f59e0b;
+  --red:#ef4444;
+  --purple:#8b5cf6;
+  --text:#0f172a;
+  --text2:#334155;
+  --text3:#64748b;
+  --text4:#94a3b8;
+  --border:#dbeafe;
+  --border2:#bfdbfe;
+  --shadow:0 4px 24px rgba(37,99,235,.10);
+  --shadow2:0 8px 40px rgba(37,99,235,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* BG DECORATION */
+body::before{
+  content:'';position:fixed;top:-200px;right:-200px;width:600px;height:600px;
+  background:radial-gradient(circle,rgba(37,99,235,.08) 0,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;bottom:-150px;left:-150px;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(6,182,212,.07) 0,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* ============ PAGES ============ */
+.page{display:none;position:relative;z-index:5;min-height:100vh;}
+.page.active{display:flex;flex-direction:column;}
+
+/* ============ AUTH ============ */
+#page-auth{
+  background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 40%,#e0f2fe 100%);
+  align-items:center;justify-content:center;padding:20px;
+}
+.auth-wrap{display:flex;gap:60px;align-items:center;max-width:960px;width:100%;}
+.auth-left{flex:1;min-width:0;}
+.auth-brand{display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.auth-badge{
+  width:56px;height:56px;background:linear-gradient(135deg,var(--blue),var(--sky));
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:#fff;
+  box-shadow:0 8px 24px rgba(37,99,235,.35);
+}
+.auth-brand-text h2{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--blue3);}
+.auth-brand-text p{font-size:13px;color:var(--text3);}
+.auth-hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.2;color:var(--text);margin-bottom:16px;}
+.auth-hero-title span{color:var(--blue);}
+.auth-hero-desc{font-size:16px;color:var(--text3);line-height:1.7;margin-bottom:28px;}
+.auth-features{display:flex;flex-direction:column;gap:10px;}
+.auth-feat{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text2);font-weight:600;}
+.auth-feat-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.auth-right{width:400px;flex-shrink:0;}
+.auth-box{
+  background:var(--white);border-radius:20px;padding:36px;
+  box-shadow:0 20px 60px rgba(37,99,235,.15),0 4px 16px rgba(0,0,0,.06);
+}
+.auth-box-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.auth-box-sub{font-size:14px;color:var(--text3);margin-bottom:28px;}
+.auth-tabs{display:flex;background:var(--bg2);border-radius:10px;padding:4px;margin-bottom:24px;gap:4px;}
+.auth-tab{flex:1;padding:9px;background:transparent;border:none;border-radius:7px;
+  font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:var(--text3);cursor:pointer;transition:all .2s;}
+.auth-tab.active{background:var(--white);color:var(--blue);box-shadow:0 2px 8px rgba(37,99,235,.15);}
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-size:13px;font-weight:700;color:var(--text2);margin-bottom:6px;letter-spacing:.3px;}
+.form-input{
+  width:100%;background:var(--bg);border:1.5px solid var(--border2);border-radius:10px;
+  padding:12px 14px;color:var(--text);font-family:'Nunito',sans-serif;font-size:15px;
+  font-weight:600;outline:none;transition:all .2s;
+}
+.form-input:focus{border-color:var(--blue);background:var(--white);box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+.form-input::placeholder{color:var(--text4);font-weight:400;}
+.btn-auth{
+  width:100%;padding:13px;background:linear-gradient(135deg,var(--blue),var(--blue2));
+  border:none;border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;
+  font-size:15px;font-weight:800;cursor:pointer;transition:all .25s;
+  box-shadow:0 4px 16px rgba(37,99,235,.35);
+}
+.btn-auth:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,99,235,.45);}
+.form-error{color:var(--red);font-size:13px;font-weight:600;margin-top:8px;display:none;}
+.form-success{color:var(--green);font-size:13px;font-weight:600;margin-top:8px;display:none;}
+
+/* AUTHOR CARD */
+.author-strip{
+  background:linear-gradient(135deg,rgba(37,99,235,.06),rgba(6,182,212,.06));
+  border:1px solid var(--border2);border-radius:12px;padding:14px 18px;
+  margin-top:20px;display:flex;align-items:center;gap:12px;
+}
+.author-ava{
+  width:40px;height:40px;background:linear-gradient(135deg,var(--blue),var(--cyan));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.author-info{min-width:0;}
+.author-name{font-size:13px;font-weight:800;color:var(--blue3);}
+.author-role{font-size:11px;color:var(--text3);margin-top:1px;}
+
+@media(max-width:768px){
+  .auth-wrap{flex-direction:column;gap:30px;}
+  .auth-right{width:100%;}
+  .auth-left{display:none;}
+}
+
+/* ============ TOPBAR ============ */
+.topbar{
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:0 28px;box-shadow:0 2px 12px rgba(37,99,235,.08);
+  position:sticky;top:0;z-index:100;
+}
+.topbar-inner{max-width:1600px;margin:0 auto;height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.t-logo{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.t-badge{
+  width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--sky));
+  border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;color:#fff;
+}
+.t-name{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--blue3);}
+.t-nav{display:flex;gap:2px;}
+.t-nav-btn{
+  background:none;border:none;padding:7px 14px;border-radius:8px;
+  font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:var(--text3);
+  cursor:pointer;transition:all .2s;
+}
+.t-nav-btn:hover{background:var(--bg2);color:var(--blue);}
+.t-nav-btn.active{background:rgba(37,99,235,.1);color:var(--blue);}
+.t-right{display:flex;align-items:center;gap:14px;}
+.t-progress-wrap{display:flex;align-items:center;gap:8px;}
+.t-prog-label{font-size:12px;font-weight:700;color:var(--text3);}
+.t-prog-bar{width:110px;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.t-prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:3px;transition:width .5s;}
+.t-user-info{display:flex;align-items:center;gap:8px;}
+.t-ava{width:32px;height:32px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;}
+.t-uname{font-size:14px;font-weight:700;color:var(--text2);}
+.t-logout,.t-admin{border:1.5px solid var(--border2);border-radius:8px;padding:5px 12px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;background:none;}
+.t-logout{color:var(--text3);}
+.t-logout:hover{border-color:var(--red);color:var(--red);}
+.t-admin{color:var(--purple);border-color:rgba(139,92,246,.3);}
+.t-admin:hover{background:rgba(139,92,246,.08);}
+
+/* ============ LAYOUT ============ */
+.main-layout{display:flex;flex:1;max-width:1600px;margin:0 auto;width:100%;}
+.sidebar{
+  width:280px;flex-shrink:0;border-right:1px solid var(--border);
+  height:calc(100vh - 62px);overflow-y:auto;position:sticky;top:62px;
+  background:var(--white);padding:16px 0;
+}
+.content-area{flex:1;padding:36px;overflow-y:auto;min-width:0;background:var(--bg);}
+
+/* SIDEBAR */
+.sb-section{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+  color:var(--text4);padding:0 18px 8px;margin-top:8px;}
+.sb-group{margin-bottom:2px;}
+.sb-group-hdr{display:flex;align-items:center;gap:8px;padding:8px 18px;cursor:pointer;
+  font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text3);user-select:none;transition:background .15s;}
+.sb-group-hdr:hover{background:var(--bg);}
+.sb-group-arrow{font-size:9px;margin-left:auto;transition:transform .3s;}
+.sb-group.open .sb-group-arrow{transform:rotate(180deg);}
+.sb-lessons{display:none;}
+.sb-group.open .sb-lessons{display:block;}
+.sb-item{
+  display:flex;align-items:center;gap:8px;padding:8px 18px 8px 32px;
+  cursor:pointer;transition:all .15s;border-left:3px solid transparent;
+}
+.sb-item:hover{background:var(--bg2);}
+.sb-item.active{background:rgba(37,99,235,.07);border-left-color:var(--blue);}
+.sb-item.done .s-ck{color:var(--green);}
+.sb-item.active .s-t{color:var(--blue);}
+.s-ck{font-size:12px;color:var(--border2);flex-shrink:0;width:16px;}
+.s-n{font-family:'Space Grotesk',sans-serif;font-size:10px;color:var(--text4);flex-shrink:0;min-width:30px;}
+.s-t{font-size:12px;font-weight:700;color:var(--text3);line-height:1.3;}
+
+/* ============ DASHBOARD ============ */
+.dash-header{margin-bottom:28px;}
+.dash-tag{font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.dash-tag::before{content:'';width:20px;height:2px;background:var(--blue);border-radius:1px;}
+.dash-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,36px);font-weight:700;line-height:1.2;color:var(--text);margin-bottom:10px;}
+.dash-title .blue{color:var(--blue);}
+.dash-desc{font-size:15px;color:var(--text3);line-height:1.7;max-width:560px;}
+.dash-stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px;}
+.d-stat{
+  background:var(--white);border:1.5px solid var(--border);border-radius:14px;
+  padding:18px 22px;flex:1;min-width:130px;transition:all .2s;
+  box-shadow:var(--shadow);
+}
+.d-stat:hover{border-color:var(--border2);box-shadow:var(--shadow2);}
+.d-num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;line-height:1;margin-bottom:4px;}
+.d-num.blue{color:var(--blue);}
+.d-num.green{color:var(--green);}
+.d-num.orange{color:var(--orange);}
+.d-num.purple{color:var(--purple);}
+.d-lbl{font-size:12px;font-weight:700;color:var(--text4);letter-spacing:.5px;}
+.dash-continue{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  border-radius:16px;padding:24px 28px;display:flex;align-items:center;gap:20px;
+  cursor:pointer;transition:all .3s;box-shadow:0 8px 28px rgba(37,99,235,.3);
+  margin-bottom:28px;
+}
+.dash-continue:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(37,99,235,.4);}
+.dc-icon{font-size:32px;}
+.dc-body{flex:1;}
+.dc-lbl{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:4px;}
+.dc-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#fff;}
+.dc-sub{font-size:13px;color:rgba(255,255,255,.7);margin-top:2px;}
+.dc-arrow{font-size:22px;color:#fff;}
+
+/* ============ LESSON ============ */
+.lesson-breadcrumb{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text4);margin-bottom:12px;}
+.lesson-breadcrumb span{cursor:pointer;transition:color .15s;}
+.lesson-breadcrumb span:hover{color:var(--blue);}
+.lesson-breadcrumb .sep{color:var(--border2);}
+.lesson-type-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;
+  font-size:12px;font-weight:800;letter-spacing:.5px;margin-bottom:12px;
+}
+.ltb-lec{background:rgba(37,99,235,.1);color:var(--blue);}
+.ltb-sem{background:rgba(16,185,129,.1);color:var(--green);}
+.lesson-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(18px,2.5vw,26px);font-weight:700;color:var(--text);line-height:1.3;margin-bottom:6px;}
+.done-badge{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.1);
+  border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:8px 14px;
+  color:var(--green);font-size:14px;font-weight:700;margin-top:10px;
+}
+.lesson-body{background:var(--white);border-radius:16px;padding:32px;margin:20px 0;box-shadow:var(--shadow);}
+.lesson-sec-title{
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;
+  color:var(--blue3);letter-spacing:.5px;margin-bottom:14px;
+  padding-bottom:10px;border-bottom:2px solid var(--bg2);
+  display:flex;align-items:center;gap:8px;
+}
+.lesson-sec-title.green{color:var(--green);border-bottom-color:rgba(16,185,129,.2);}
+.lesson-section{margin-bottom:28px;}
+.lesson-section:last-child{margin-bottom:0;}
+.lesson-text{font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:14px;}
+.lesson-text strong{color:var(--text);font-weight:800;}
+.lesson-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.lesson-list li{
+  display:flex;gap:10px;font-size:14px;color:var(--text2);line-height:1.6;
+  padding:10px 14px;background:var(--bg);border-radius:10px;
+  border-left:3px solid var(--blue2);font-weight:600;
+}
+.lesson-list.green li{border-left-color:var(--green);}
+.lesson-list li::before{content:'▸';color:var(--blue2);flex-shrink:0;margin-top:2px;}
+.lesson-list.green li::before{color:var(--green);}
+.code-block{
+  background:#0f172a;border-radius:12px;padding:20px 24px;margin:14px 0;
+  overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;
+  color:#94d8f5;line-height:1.8;border:1px solid rgba(148,216,245,.08);
+}
+.code-block .comment{color:#3f6212;}
+.code-block .keyword{color:#f472b6;}
+.code-block .string{color:#86efac;}
+.code-block .num{color:#fb923c;}
+.info-box{
+  border-radius:12px;padding:14px 18px;margin:14px 0;display:flex;gap:12px;
+  font-size:14px;color:var(--text2);line-height:1.7;font-weight:600;
+}
+.info-box.blue{background:rgba(37,99,235,.07);border:1px solid rgba(37,99,235,.2);}
+.info-box.green{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);}
+.info-box.orange{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);}
+.info-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.info-content strong{color:var(--text);font-weight:800;}
+.lesson-nav-btns{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.btn-prev,.btn-quiz-go{
+  padding:12px 22px;border-radius:10px;font-family:'Nunito',sans-serif;
+  font-size:15px;font-weight:800;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn-prev{background:var(--white);border:1.5px solid var(--border2);color:var(--text3);}
+.btn-prev:hover{border-color:var(--blue);color:var(--blue);}
+.btn-quiz-go{background:linear-gradient(135deg,var(--orange),#f97316);border:none;color:#fff;box-shadow:0 4px 14px rgba(245,158,11,.35);}
+.btn-quiz-go:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(245,158,11,.45);}
+
+/* ============ QUIZ ============ */
+.quiz-section{background:var(--white);border-radius:16px;padding:32px;margin-top:20px;box-shadow:var(--shadow);}
+.quiz-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:18px;border-bottom:1.5px solid var(--bg2);}
+.quiz-icon-box{
+  width:48px;height:48px;background:linear-gradient(135deg,var(--orange),#f97316);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;box-shadow:0 4px 14px rgba(245,158,11,.3);flex-shrink:0;
+}
+.quiz-h{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--text);}
+.quiz-sub{font-size:13px;color:var(--text3);font-weight:600;margin-top:3px;}
+.quiz-prog-row{display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;font-weight:700;color:var(--text3);margin-bottom:10px;}
+.quiz-prog-bar{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden;margin-bottom:24px;}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--orange),#fbbf24);border-radius:3px;transition:width .4s;}
+.q-text{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--text);line-height:1.5;margin-bottom:18px;}
+.q-options{display:flex;flex-direction:column;gap:10px;}
+.q-opt{
+  display:flex;align-items:center;gap:12px;background:var(--bg);
+  border:1.5px solid var(--border);border-radius:12px;padding:13px 16px;
+  cursor:pointer;transition:all .2s;
+}
+.q-opt:hover:not(.disabled){border-color:var(--border2);background:var(--bg2);}
+.q-opt.selected{border-color:var(--blue);background:rgba(37,99,235,.06);}
+.q-opt.correct{border-color:var(--green)!important;background:rgba(16,185,129,.08)!important;}
+.q-opt.wrong{border-color:var(--red)!important;background:rgba(239,68,68,.08)!important;}
+.q-opt.disabled{cursor:default;}
+.q-letter{
+  width:30px;height:30px;border:1.5px solid var(--border2);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:var(--text3);flex-shrink:0;
+}
+.q-opt.selected .q-letter{border-color:var(--blue);color:var(--blue);}
+.q-opt.correct .q-letter{border-color:var(--green);color:var(--green);}
+.q-opt.wrong .q-letter{border-color:var(--red);color:var(--red);}
+.q-opt-text{font-size:14px;font-weight:700;color:var(--text2);}
+.q-feedback{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:600;line-height:1.6;display:none;}
+.q-feedback.show{display:block;}
+.q-feedback.ok{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#065f46;}
+.q-feedback.no{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#7f1d1d;}
+.quiz-nav{display:flex;justify-content:flex-end;margin-top:20px;}
+.btn-q-next{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));border:none;border-radius:10px;
+  padding:11px 26px;color:#fff;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;
+  cursor:pointer;transition:all .2s;display:none;box-shadow:0 4px 14px rgba(37,99,235,.3);
+}
+.btn-q-next.show{display:block;}
+.btn-q-next:hover{transform:translateY(-1px);}
+.quiz-result{display:none;text-align:center;padding:16px 0;}
+.quiz-result.show{display:block;animation:fadeUp .4s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.qr-circle{
+  width:110px;height:110px;border-radius:50%;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;
+}
+.qr-circle.great{background:rgba(16,185,129,.12);border:3px solid var(--green);color:var(--green);}
+.qr-circle.ok{background:rgba(37,99,235,.1);border:3px solid var(--blue);color:var(--blue);}
+.qr-circle.bad{background:rgba(245,158,11,.1);border:3px solid var(--orange);color:var(--orange);}
+.qr-msg{font-size:16px;font-weight:800;margin-bottom:20px;padding:12px 20px;border-radius:10px;}
+.qr-msg.great{background:rgba(16,185,129,.1);color:var(--green);}
+.qr-msg.ok{background:rgba(37,99,235,.08);color:var(--blue);}
+.qr-msg.bad{background:rgba(245,158,11,.1);color:var(--orange);}
+.qr-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.btn-retry{background:var(--white);border:1.5px solid var(--border2);border-radius:10px;padding:10px 22px;color:var(--text3);font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:all .2s;}
+.btn-retry:hover{border-color:var(--blue);color:var(--blue);}
+.btn-next-l{background:linear-gradient(135deg,var(--green),#059669);border:none;border-radius:10px;padding:10px 26px;color:#fff;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(16,185,129,.3);}
+.btn-next-l:hover{transform:translateY(-1px);}
+
+/* ============ ADMIN PANEL ============ */
+#page-admin{background:var(--bg);}
+.admin-header{
+  background:var(--white);border-bottom:1px solid var(--border);padding:18px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 10px rgba(37,99,235,.07);
+}
+.admin-h-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--purple);}
+.admin-back{background:none;border:1.5px solid rgba(139,92,246,.3);border-radius:8px;
+  padding:7px 16px;color:var(--purple);font-family:'Nunito',sans-serif;font-size:14px;
+  font-weight:700;cursor:pointer;transition:all .2s;}
+.admin-back:hover{background:rgba(139,92,246,.08);}
+.admin-body{max-width:1100px;margin:0 auto;padding:32px 24px;}
+.admin-stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:32px;}
+.a-stat{
+  background:var(--white);border:1.5px solid var(--border);border-radius:14px;
+  padding:18px 22px;flex:1;min-width:130px;box-shadow:var(--shadow);
+}
+.a-stat-num{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;line-height:1;margin-bottom:4px;}
+.a-stat-lbl{font-size:12px;font-weight:700;color:var(--text4);}
+.admin-section-title{
+  font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--text);
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.admin-table-wrap{background:var(--white);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:28px;}
+.admin-table{width:100%;border-collapse:collapse;}
+.admin-table th{
+  background:var(--bg2);padding:12px 16px;text-align:left;
+  font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  color:var(--text3);border-bottom:1.5px solid var(--border);
+}
+.admin-table td{padding:12px 16px;font-size:14px;font-weight:600;color:var(--text2);border-bottom:1px solid var(--bg2);}
+.admin-table tr:last-child td{border-bottom:none;}
+.admin-table tr:hover td{background:var(--bg);}
+.badge{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800;}
+.badge-blue{background:rgba(37,99,235,.1);color:var(--blue);}
+.badge-green{background:rgba(16,185,129,.1);color:var(--green);}
+.badge-orange{background:rgba(245,158,11,.1);color:var(--orange);}
+.badge-red{background:rgba(239,68,68,.1);color:var(--red);}
+.admin-refresh{background:rgba(37,99,235,.1);border:1.5px solid rgba(37,99,235,.2);border-radius:8px;
+  padding:6px 14px;color:var(--blue);font-family:'Nunito',sans-serif;font-size:13px;
+  font-weight:700;cursor:pointer;transition:all .2s;margin-left:12px;}
+.admin-refresh:hover{background:rgba(37,99,235,.18);}
+.empty-row td{text-align:center;color:var(--text4);padding:28px!important;font-style:italic;}
+
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .content-area{padding:20px 14px;}
+  .topbar{padding:0 14px;}
+  .t-progress-wrap{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH PAGE ============ -->
+<div class="page active" id="page-auth">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="auth-badge">IoT</div>
+        <div class="auth-brand-text">
+          <h2>SmartCode Academy</h2>
+          <p>Онлайн оқу платформасы</p>
+        </div>
+      </div>
+      <div class="auth-hero-title">
+        <span class="blue">Смарт Құрылғыларды</span><br>Бағдарламалауды үйрен
+      </div>
+      <p class="auth-hero-desc">IoT, Arduino, ESP32, Raspberry Pi, MQTT протоколдары — 15 лекция мен 30 семинар арқылы нақты жобалар жасауды үйрен.</p>
+      <div class="auth-features">
+        <div class="auth-feat"><div class="auth-feat-icon">📖</div> 15 теориялық лекция — толық мазмұнмен</div>
+        <div class="auth-feat"><div class="auth-feat-icon">⚡</div> 30 практикалық семинар — нақты тапсырмалар</div>
+        <div class="auth-feat"><div class="auth-feat-icon">🧪</div> Әр сабақ соңында тест тапсырмасы</div>
+        <div class="auth-feat"><div class="auth-feat-icon">📊</div> Прогресс бақылауы және нәтижелер</div>
+      </div>
+      <div class="author-strip">
+        <div class="author-ava">👨‍🏫</div>
+        <div class="author-info">
+          <div class="author-name">Хамроев Бабур — Курс авторы</div>
+          <div class="author-role">Абай атындағы ҚазҰПУ · 3-курс студенті · Информатика мұғалімі</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-box">
+        <div class="auth-box-title" id="auth-box-title">Жүйеге кіру</div>
+        <div class="auth-box-sub" id="auth-box-sub">Аккаунтыңызға кіріңіз</div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchAuthTab('login',this)">Кіру</button>
+          <button class="auth-tab" onclick="switchAuthTab('register',this)">Тіркелу</button>
+        </div>
+        <div id="form-login">
+          <div class="form-group"><label class="form-label">Электрондық пошта</label><input class="form-input" id="li-email" type="email" placeholder="email@example.com"></div>
+          <div class="form-group"><label class="form-label">Құпия сөз</label><input class="form-input" id="li-pass" type="password" placeholder="••••••••"></div>
+          <div class="form-error" id="li-error"></div>
+          <div style="margin-top:20px;"><button class="btn-auth" onclick="doLogin()">Кіру →</button></div>
+        </div>
+        <div id="form-register" style="display:none;">
+          <div class="form-group"><label class="form-label">Толық аты-жөні</label><input class="form-input" id="rg-name" type="text" placeholder="Аты-жөніңіз"></div>
+          <div class="form-group"><label class="form-label">Электрондық пошта</label><input class="form-input" id="rg-email" type="email" placeholder="email@example.com"></div>
+          <div class="form-group"><label class="form-label">Пароль (кемінде 6 таңба)</label><input class="form-input" id="rg-pass" type="password" placeholder="••••••••"></div>
+          <div class="form-group"><label class="form-label">Паролді растаңыз</label><input class="form-input" id="rg-pass2" type="password" placeholder="••••••••"></div>
+          <div class="form-error" id="rg-error"></div>
+          <div class="form-success" id="rg-ok"></div>
+          <div style="margin-top:20px;"><button class="btn-auth" onclick="doRegister()">Тіркелу →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<div class="page" id="page-main">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="t-logo"><div class="t-badge">IoT</div><span class="t-name">SmartCode Academy</span></div>
+      <nav class="t-nav">
+        <button class="t-nav-btn active" onclick="switchView('dashboard',this)">🏠 Басты бет</button>
+        <button class="t-nav-btn" onclick="switchView('lectures-go',this)">📖 Лекциялар</button>
+        <button class="t-nav-btn" onclick="switchView('seminars-go',this)">⚡ Семинарлар</button>
+      </nav>
+      <div class="t-right">
+        <div class="t-progress-wrap">
+          <span class="t-prog-label" id="top-prog-txt">0/45</span>
+          <div class="t-prog-bar"><div class="t-prog-fill" id="top-prog-fill" style="width:0%"></div></div>
+        </div>
+        <div class="t-user-info">
+          <div class="t-ava" id="t-ava">U</div>
+          <span class="t-uname" id="t-uname"></span>
+        </div>
+        <button class="t-admin" id="t-admin-btn" onclick="openAdmin()" style="display:none;">⚙️ Admin</button>
+        <button class="t-logout" onclick="doLogout()">Шығу</button>
+      </div>
+    </div>
+  </div>
+  <div class="main-layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="content-area">
+      <div id="view-dashboard"></div>
+      <div id="view-lesson" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN PAGE ============ -->
+<div class="page" id="page-admin">
+  <div class="admin-header">
+    <div class="admin-h-title">⚙️ Администратор панелі — Хамроев Бабур</div>
+    <button class="admin-back" onclick="closeAdmin()">← Курсқа оралу</button>
+  </div>
+  <div class="admin-body">
+    <div class="admin-stats" id="admin-stats"></div>
+    <div class="admin-section-title">
+      👥 Тіркелген пайдаланушылар
+      <button class="admin-refresh" onclick="renderAdmin()">🔄 Жаңарту</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="admin-users-table">
+        <thead><tr><th>#</th><th>Аты-жөні</th><th>Email</th><th>Тіркелген уақыт</th><th>Аяқтаған</th><th>Ең жоғары балл</th><th>Соңғы кіру</th></tr></thead>
+        <tbody id="admin-users-body"></tbody>
+      </table>
+    </div>
+    <div class="admin-section-title">📋 Тест нәтижелері (барлық пайдаланушылар)</div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="admin-scores-table">
+        <thead><tr><th>#</th><th>Пайдаланушы</th><th>Сабақ</th><th>Ұпай</th><th>Пайыз</th><th>Уақыт</th></tr></thead>
+        <tbody id="admin-scores-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONSTANTS
+// ============================================================
+const ADMIN_EMAIL = 'babur@admin.kz';
+const ADMIN_PASS = 'babur2024';
+
+// ============================================================
+// ALL LESSONS DATA
+// ============================================================
+const LESSONS = [
+// --- LECTURES ---
+{id:'l01',type:'lecture',num:'Л-01',title:'IoT-қа кіріспе: Интернет заттары',content:[
+  {kind:'text',title:'// IoT дегеніміз не?',body:'<strong>IoT (Internet of Things)</strong> — заттардың интернеті. Физикалық объектілер интернетке қосылып, деректер жинайды және алмасады. Термостат, шам, автомобиль, тіпті аяқ киім де "ақылды" бола алады.'},
+  {kind:'list',color:'blue',title:'// Негізгі компоненттер',items:['Сенсорлар — температура, жарық, қозғалыс өлшейді','Микроконтроллер — деректерді өңдейді (Arduino, ESP32)','Байланыс — Wi-Fi, Bluetooth, LoRa арқылы жібереді','Бұлт — деректер сақтайды және талдайды','Интерфейс — пайдаланушы дашборд немесе қолданба']},
+  {kind:'info',icon:'💡',color:'blue',body:'<strong>Факт:</strong> 2025 жылы 75 миллиард IoT құрылғысы жұмыс жасайды деп болжанады. Бұл — әр адамға 10 құрылғы!'},
+  {kind:'list',color:'green',title:'// IoT қолдану салалары',items:['Смарт үй — автоматты жарық, жылу, қауіпсіздік','Денсаулық — фитнес трекер, кардиомонитор','Өнеркәсіп — жабдық мониторингі, болжамдық жөндеу','Ауылшаруашылық — топырақ сенсорлары, автосуару','Ақылды қалалар — жол шамдары, паркинг, қалдық']},
+  {kind:'code',title:'// IoT деректер ағыны',code:'[Сенсор] → [ESP32] → [Wi-Fi] → [Сервер] → [Дашборд]'}
+],quiz:[
+  {q:'IoT аббревиатурасы нені білдіреді?',opts:['International of Technology','Internet of Things','Internal Object Tool','Interface of Triggers'],ans:1,exp:'IoT — "Internet of Things" яғни "Заттардың интернеті".'},
+  {q:'ESP32 IoT жүйесінде қандай рөл атқарады?',opts:['Тек сенсор','Микроконтроллер — деректер өңдейді','Тек дисплей','Тек батарея'],ans:1,exp:'ESP32 — микроконтроллер, сенсор деректерін оқып, интернетке жібереді.'},
+  {q:'IoT жүйесінде бұлт (cloud) не үшін қолданылады?',opts:['Сенсорды іске қосу','Деректер сақтау және талдау','Батарея зарядтау','Сымдар қосу'],ans:1,exp:'Бұлт — деректерді сақтайды, талдайды және пайдаланушыға жеткізеді.'},
+  {q:'Қандай технология IoT құрылғыларын интернетке қосады?',opts:['Bluetooth ғана','Wi-Fi, Bluetooth, LoRa т.б.','Тек USB кабель','Тек Ethernet'],ans:1,exp:'IoT — Wi-Fi, Bluetooth, LoRa, Zigbee, NB-IoT сияқты сымсыз технологияларды пайдаланады.'},
+  {q:'2025 жылы болжамды IoT құрылғылар саны?',opts:['1 миллиард','10 миллиард','75 миллиард','500 миллиард'],ans:2,exp:'2025 жылы шамамен 75 миллиард IoT құрылғысы жұмыс жасайды деп болжанады.'}
+]},
+{id:'l02',type:'lecture',num:'Л-02',title:'Смарт құрылғылар архитектурасы',content:[
+  {kind:'text',title:'// 3 қабатты архитектура',body:'IoT жүйелері үш қабаттан тұрады: <strong>Перцепциялық</strong> (физикалық), <strong>Желілік</strong> (байланыс) және <strong>Қолданбалы</strong> (бизнес логика) қабаттар.'},
+  {kind:'list',color:'blue',title:'// Перцепциялық қабат',items:['Сенсорлар — физикалық параметрлер өлшейді','Актуаторлар — реле, мотор, LED жасайды','RFID, NFC тегтері мен оқырмандары','GPS модульдері — орын анықтайды','Камералар мен микрофондар']},
+  {kind:'list',color:'green',title:'// Желілік байланыс',items:['Wi-Fi — жылдам, қысқа қашықтық (50м)','Bluetooth LE — аз энергия, телефонмен','Zigbee — mesh топология, смарт үй','LoRaWAN — ұзақ қашықтық (10км+), аз энергия','NB-IoT — ұялы желі арқылы IoT']},
+  {kind:'info',icon:'📊',color:'blue',body:'<strong>Энергия салыстыру:</strong> Wi-Fi — 240мА, Bluetooth LE — 15мА, LoRaWAN — 15мА (жіберу кезінде). Батарея жобалары үшін LoRa/BLE таңдаңыз!'}
+],quiz:[
+  {q:'IoT архитектурасының неше негізгі қабаты бар?',opts:['1','2','3','5'],ans:2,exp:'IoT архитектурасының 3 негізгі қабаты: Перцепциялық, Желілік, Қолданбалы.'},
+  {q:'LoRaWAN протоколының ерекшелігі?',opts:['Ең жылдам','Ұзақ қашықтық + аз энергия','Ең арзан','Тек үйде жұмыс жасайды'],ans:1,exp:'LoRaWAN — Long Range WAN, ұзақ қашықтыққа (10-15 км) аз энергиямен жіберуге арналған.'},
+  {q:'Актуатор дегеніміз не?',opts:['Деректер жинайтын сенсор','Физикалық әрекет жасайтын (реле, мотор, LED)','Тек байланыс модулі','Тек дисплей'],ans:1,exp:'Актуатор — сигналды алып, физикалық әрекет жасайды: мотор айналдырады, реле қосады т.б.'},
+  {q:'Zigbee қандай топологияны қолданады?',opts:['Сызықтық (Line)','Сақиналы (Ring)','Тор (Mesh)','Жұлдызша (Star)'],ans:2,exp:'Zigbee mesh топологиясы — құрылғылар бір-бірімен тікелей байланысады, сигналды алға жібереді.'},
+  {q:'Bluetooth LE-нің кәдімгі Bluetooth-тан артықшылығы?',opts:['Жылдамырақ','Ұзағырақ қашықтық','Аз энергия тұтыну','Арзанырақ'],ans:2,exp:'BLE (Bluetooth Low Energy) — аз энергия тұтынады, батарея жобалары үшін өте тиімді.'}
+]},
+{id:'l03',type:'lecture',num:'Л-03',title:'Сенсорлар және деректерді жинау',content:[
+  {kind:'text',title:'// Сенсорлар туралы',body:'<strong>Сенсор</strong> — физикалық параметрді электрлік сигналға түрлендіретін құрылғы. Олар IoT жүйесінің "сезім мүшелері".'},
+  {kind:'list',color:'blue',title:'// Сенсор түрлері',items:['Температура: DHT11, DHT22, DS18B20','Ылғалдылық: DHT22, SHT31, BME280','Жарық: LDR фоторезистор, BH1750','Қашықтық: HC-SR04 ультрадыбыс','Қозғалыс: PIR HC-SR501 сенсоры','Газ: MQ-2, MQ-135, MQ-7']},
+  {kind:'code',title:'// DHT22 сенсорын оқу',code:'float temp = dht.readTemperature(); // °C\nfloat hum  = dht.readHumidity();    // %'},
+  {kind:'info',icon:'💡',color:'blue',body:'<strong>DHT22 vs DHT11:</strong> DHT22 дәлдігі ±0.5°C, DHT11-дікі ±2°C. Маңызды жобаларда DHT22 ұсынылады.'}
+],quiz:[
+  {q:'DHT22 нені өлшейді?',opts:['Тек температура','Тек ылғалдылық','Температура + ылғалдылық','Температура + қысым + ылғалдылық'],ans:2,exp:'DHT22 — температура мен ылғалдылықты бір уақытта өлшейтін сенсор.'},
+  {q:'HC-SR04 қандай принципте жұмыс жасайды?',opts:['Инфрақызыл','Ультрадыбыс','Лазер','Радиотолқын'],ans:1,exp:'HC-SR04 — ультрадыбыс толқынын жіберіп, кері қайтуы уақытын өлшейді.'},
+  {q:'PIR сенсоры нені анықтайды?',opts:['Температура','Жарық деңгейі','Адам/жылу объектінің қозғалысы','CO2 деңгейі'],ans:2,exp:'PIR (Passive Infrared) — жылы объектілердің инфрақызыл сәулесін сезіп, қозғалысты анықтайды.'},
+  {q:'Аналогтық сенсор деректерін Arduino-да оқу функциясы?',opts:['digitalRead()','analogRead()','sensorRead()','inputRead()'],ans:1,exp:'analogRead(pin) — аналогтық пиннен 0-1023 аралығындағы мәнді оқиды.'},
+  {q:'DHT22 дәлдігі қанша?',opts:['±5°C','±2°C','±0.5°C','±0.1°C'],ans:2,exp:'DHT22 температура дәлдігі ±0.5°C, ылғалдылық ±2-5%.'}
+]},
+{id:'l04',type:'lecture',num:'Л-04',title:'Arduino платформасы және бағдарламалау',content:[
+  {kind:'text',title:'// Arduino дегеніміз не?',body:'<strong>Arduino</strong> — ашық кодты электроника платформасы. Оңай үйрену мүмкіндігі бар, C/C++ тілінде бағдарламаланады, дүние жүзінде миллиондаған адам пайдаланады.'},
+  {kind:'list',color:'blue',title:'// Arduino платформалары',items:['Arduino Uno — ең танымал, ATmega328P, 14 цифрлық пин','Arduino Nano — кішкентай, Uno-мен үйлесімді','Arduino Mega — 54 пин, үлкен жобалар үшін','Arduino MKR — кірістірілген Wi-Fi модулі']},
+  {kind:'code',title:'// Arduino негізгі құрылымы',code:'void setup() {\n  // Бір рет — іске қосылғанда\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  // Үздіксіз орындалады\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}'},
+  {kind:'info',icon:'🔧',color:'green',body:'<strong>INPUT_PULLUP:</strong> Ішкі тартқыш резисторы. Кнопка басылмаса — HIGH, басылса — LOW. Сыртқы резистор қажет емес!'}
+],quiz:[
+  {q:'Arduino setup() функциясы қашан орындалады?',opts:['Үздіксіз орындалады','Тек бір рет — іске қосылғанда','5 секунд сайын','Кнопка басылғанда'],ans:1,exp:'setup() — Arduino іске қосылғанда немесе reset басылғанда тек бір рет орындалады.'},
+  {q:'delay(500) нешінші секунд күтеді?',opts:['0.05 сек','0.5 сек','5 сек','500 сек'],ans:1,exp:'delay() миллисекундпен жұмыс жасайды. delay(500) = 500мс = 0.5 секунд.'},
+  {q:'pinMode(13, OUTPUT) нені білдіреді?',opts:['13-пиннен оқу','13-пинді шығыс (жазу) ретінде баптау','13-пинді өшіру','13-пинді аналогтық ету'],ans:1,exp:'OUTPUT — пинді шығыс ретінде баптайды, яғни сигнал беруге болады.'},
+  {q:'analogRead() функциясы қандай мән аралығын қайтарады?',opts:['0-255','0-512','0-1023','0-4095'],ans:2,exp:'Arduino Uno 10-биттік АЦП қолданады → 0-1023 аралығы.'},
+  {q:'loop() функциясы қанша рет орындалады?',opts:['Бір рет','Бес рет','Arduino өшкенше үздіксіз','Тек түйме басылғанда'],ans:2,exp:'loop() — бағдарлама жұмыс жасап тұрғанша үздіксіз (infinite loop) орындалады.'}
+]},
+{id:'l05',type:'lecture',num:'Л-05',title:'ESP32 микроконтроллері',content:[
+  {kind:'text',title:'// ESP32 — IoT-тың сүйіктісі',body:'<strong>ESP32</strong> — Wi-Fi және Bluetooth кірістірілген қуатты микроконтроллер. Бағасы ~$5, бірақ мүмкіндіктері өте жоғары. IoT жобаларында кең қолданылады.'},
+  {kind:'list',color:'blue',title:'// ESP32 сипаттамасы',items:['Процессор: 240 МГц (2 ядро)','Wi-Fi: 802.11 b/g/n кірістірілген','Bluetooth Classic + BLE 4.2','12-бит АЦП — жоғары дәлдік','Deep Sleep: тек 10 мкА — батарея жобалары']},
+  {kind:'code',title:'// ESP32 Wi-Fi қосылу',code:'#include <WiFi.h>\nWiFi.begin("SSID", "password");\nwhile(WiFi.status() != WL_CONNECTED) delay(500);\nSerial.println(WiFi.localIP());'},
+  {kind:'info',icon:'😴',color:'green',body:'<strong>Deep Sleep:</strong> ESP32 ұйқыда 10 мкА ток тұтынады. Сенсорды 10 сек сайын оқысаңыз — батарея мерзімі 5 есе артады!'}
+],quiz:[
+  {q:'ESP32 процессор жылдамдығы?',opts:['16 МГц','80 МГц','160 МГц','240 МГц'],ans:3,exp:'ESP32 Xtensa LX6 процессоры 240 МГц жылдамдығында (2 ядро).'},
+  {q:'ESP32 Deep Sleep кезінде ток тұтынуы?',opts:['240 мА','10 мА','1 мА','10 мкА'],ans:3,exp:'ESP32 Deep Sleep-те шамамен 10 мкА — бұл батарея мерзімін айтарлықтай ұзартады.'},
+  {q:'ESP32-де не кірістірілген?',opts:['Тек Wi-Fi','Тек Bluetooth','Wi-Fi + Bluetooth (екеуі де)','GPS + Wi-Fi'],ans:2,exp:'ESP32-де Wi-Fi (802.11 b/g/n) және Bluetooth (Classic + BLE) екеуі де бар.'},
+  {q:'WiFi.localIP() не қайтарады?',opts:['Wi-Fi желісінің аты','ESP32-нің желідегі IP мекенжайы','Пароль','Сигнал күші'],ans:1,exp:'WiFi.localIP() — ESP32-нің роутерден алған IP мекенжайын қайтарады.'},
+  {q:'Arduino Uno-мен салыстырғанда ESP32 қанша есе жылдамырақ?',opts:['2 есе','5 есе','15 есе','100 есе'],ans:2,exp:'ESP32: 240 МГц / Arduino Uno: 16 МГц = 15 есе жылдамырақ.'}
+]},
+{id:'l06',type:'lecture',num:'Л-06',title:'Raspberry Pi: Linux IoT',content:[
+  {kind:'text',title:'// Raspberry Pi',body:'<strong>Raspberry Pi</strong> — толыққанды Linux компьютері. Python бағдарламалау, USB порттар, HDMI шығыс. Микроконтроллерден айырмашылығы — операциялық жүйе жұмыс жасайды.'},
+  {kind:'list',color:'blue',title:'// RPi сипаттамасы',items:['Raspberry Pi 4: 1.8 ГГц ARM, 1-8 ГБ RAM','Raspbian OS (Linux негізінде)','Python RPi.GPIO кітапханасы','40 GPIO пин, I2C, SPI, UART','Видео ойнату, веб-сервер іске қосу мүмкін']},
+  {kind:'code',title:'// Python GPIO',code:'import RPi.GPIO as GPIO\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(18, GPIO.OUT)\nGPIO.output(18, GPIO.HIGH)\ntime.sleep(1)\nGPIO.cleanup()'},
+  {kind:'info',icon:'⚠️',color:'orange',body:'<strong>Назар:</strong> Raspberry Pi GPIO пиндері 3.3В-пен жұмыс жасайды. 5В сигнал берсеңіз — зақымдалады!'}
+],quiz:[
+  {q:'Raspberry Pi-дің Arduino-дан негізгі айырмашылығы?',opts:['Жылдамырақ','Linux OS жұмыс жасайды (толыққанды компьютер)','Арзанырақ','Аз пин саны'],ans:1,exp:'Raspberry Pi — Linux операциялық жүйесі жұмыс жасайтын кішкентай компьютер, микроконтроллер емес.'},
+  {q:'Raspberry Pi GPIO пиндері қандай вольтажда?',opts:['5В','3.3В','12В','1.8В'],ans:1,exp:'RPi GPIO пиндері 3.3В логикалық деңгейде. 5В сигнал берсеңіз — GPIO зақымдалады.'},
+  {q:'Python RPi.GPIO-да GPIO.cleanup() не жасайды?',opts:['GPIO-ны іске қосады','Пиндерді бастапқы күйге қайтарады','Батареяны зарядтайды','Желіге қосылады'],ans:1,exp:'GPIO.cleanup() — пиндерді бастапқы күйге қайтарады, бағдарлама аяқталғанда міндетті шақырылады.'},
+  {q:'RPi.GPIO.BCM режимі нені білдіреді?',opts:['Физикалық пин нөмірлеу','Broadcom чип нөмірлеу (GPIO18, GPIO4...)','Батарея режимі','Bluetooth байланысы'],ans:1,exp:'BCM — Broadcom chip нөмірлеу жүйесі. GPIO.BOARD — физикалық пин нөмірлеу.'},
+  {q:'Python-да time.sleep(0.5) нені білдіреді?',opts:['0.5 мс күту','0.5 секунд күту','5 секунд күту','0.5 минут күту'],ans:1,exp:'Python time.sleep() секундпен жұмыс жасайды. sleep(0.5) = 0.5 секунд.'}
+]},
+{id:'l07',type:'lecture',num:'Л-07',title:'MQTT протоколы',content:[
+  {kind:'text',title:'// MQTT дегеніміз не?',body:'<strong>MQTT</strong> — жеңіл хабарлама алмасу протоколы. Publish/Subscribe моделін қолданады. IoT жобаларында кең тараған стандарт хаттама.'},
+  {kind:'list',color:'blue',title:'// MQTT негізгі ұғымдар',items:['Broker — хабарламаларды маршрутизациялайды (Mosquitto)','Topic — хабарлама тақырыбы: "home/room1/temp"','Publisher — деректер жіберуші (ESP32)','Subscriber — деректер алушы (Node-RED, Python)','QoS — жеткізу сенімділік деңгейі (0,1,2)']},
+  {kind:'code',title:'// ESP32 MQTT жіберу',code:'mqtt.publish("home/sensor1", "25.5");\nmqtt.subscribe("home/led/command");'},
+  {kind:'info',icon:'📡',color:'blue',body:'<strong>MQTT vs HTTP:</strong> MQTT 10-100 есе жеңіл! Шектеулі интернет жылдамдығы бар IoT құрылғылары үшін өте тиімді.'}
+],quiz:[
+  {q:'MQTT Broker-дің міндеті?',opts:['Сенсор деректер жинау','Publisher-ден Subscriber-ге хабарлама жеткізу','Веб-бет көрсету','Файл сақтау'],ans:1,exp:'MQTT Broker — орталық делдал, Publisher жіберген хабарламаларды Subscriber-лерге жеткізеді.'},
+  {q:'MQTT стандартты порт нөмірі?',opts:['80','443','1883','8080'],ans:2,exp:'MQTT стандартты порты 1883. TLS арқылы — 8883.'},
+  {q:'"home/room1/temp" MQTT-та нені білдіреді?',opts:['IP мекенжайы','Topic (хабарлама тақырыбы)','Клиент аты','Пароль'],ans:1,exp:'MQTT Topic — хабарлама тақырыбы, "/" арқылы иерархиялық бөлінеді.'},
+  {q:'QoS 0 деңгейі нені білдіреді?',opts:['Дәл бір рет жетеді','Кем дегенде бір рет жетеді','Жетеді-жетпегені белгісіз','Ешқашан жетпейді'],ans:2,exp:'QoS 0 — "fire and forget", хабарлама жетеді-жетпегені кепілденбейді.'},
+  {q:'mqtt.loop() loop()-да не үшін керек?',opts:['Wi-Fi тексеру','MQTT байланысын сақтау, хабарламаларды өңдеу','LED басқару','Файл жазу'],ans:1,exp:'mqtt.loop() — MQTT байланысын тірі ұстайды және кіріс хабарламаларды өңдейді.'}
+]},
+{id:'l08',type:'lecture',num:'Л-08',title:'HTTP/REST протоколдары IoT-та',content:[
+  {kind:'text',title:'// REST API IoT-та',body:'<strong>REST API</strong> — IoT серверлеріне деректер жіберудің ең кең тараған тәсілі. HTTP методтарын (GET, POST) пайдаланады.'},
+  {kind:'list',color:'blue',title:'// HTTP методтары',items:['GET — деректерді оқу: GET /sensors','POST — жаңа деректер жіберу: POST /sensors','PUT — деректерді жаңарту','DELETE — деректерді жою']},
+  {kind:'code',title:'// ESP32 HTTP POST сұрауы',code:'HTTPClient http;\nhttp.begin("http://server.com/api/data");\nhttp.addHeader("Content-Type","application/json");\nString body = "{\\"temp\\":25.5}";\nint code = http.POST(body);'},
+  {kind:'info',icon:'⚡',color:'blue',body:'<strong>MQTT vs HTTP:</strong> MQTT — нақты уақыт, аз батарея, Pub/Sub модель. HTTP — қарапайым, RESTful, кез-келген браузерден тест.'}
+],quiz:[
+  {q:'REST API-да жаңа деректер жіберу үшін қандай HTTP метод?',opts:['GET','POST','PUT','DELETE'],ans:1,exp:'POST — жаңа ресурс/деректер жасау үшін.'},
+  {q:'HTTP статус коды 200 нені білдіреді?',opts:['Қате','OK — сәтті','Табылмады','Сервер қатесі'],ans:1,exp:'HTTP 200 OK — сұрау сәтті орындалды.'},
+  {q:'IoT деректері үшін ең кең тараған формат?',opts:['XML','CSV','JSON','HTML'],ans:2,exp:'JSON — жеңіл, оқуға ыңғайлы, IoT-та кең қолданылады.'},
+  {q:'REST Stateless принципі нені білдіреді?',opts:['Деректер сақтамайды','Сервер клиент күйін есте сақтамайды','Тез жауап береді','Шифрлайды'],ans:1,exp:'Stateless — әр HTTP сұрауы тәуелсіз, сервер алдыңғы сұрау туралы ақпарат сақтамайды.'},
+  {q:'ESP32-де HTTP сұрауы жасауға қандай кітапхана?',opts:['WiFiClient','HTTPClient','WebServer','RestClient'],ans:1,exp:'HTTPClient — ESP32-де HTTP GET/POST сұрауларын жіберуге арналған кітапхана.'}
+]},
+{id:'l09',type:'lecture',num:'Л-09',title:'Сымсыз байланыс протоколдары',content:[
+  {kind:'text',title:'// Протоколдарға шолу',body:'IoT-та бір ғана протокол жетіспейді. Энергия, қашықтық, жылдамдық бойынша әртүрлі шешімдер қолданылады.'},
+  {kind:'list',color:'blue',title:'// Протоколдар салыстырмасы',items:['Wi-Fi: 100 Мбит/с, 50м, жоғары энергия','BLE: 2 Мбит/с, 100м, өте аз энергия','Zigbee: 250 кбит/с, 100м, mesh, смарт үй','LoRaWAN: 50 кбит/с, 15км, минималды энергия','NB-IoT: ұялы желі, 10км, абоненттік төлем']},
+  {kind:'info',icon:'📊',color:'green',body:'<strong>Тандау ережесі:</strong> Смарт үй → Zigbee. Батарея + алыс → LoRaWAN. Телефон → BLE. Деректер жылдамдығы → Wi-Fi.'}
+],quiz:[
+  {q:'LoRaWAN-ның басты артықшылығы?',opts:['Ең жылдам','Ұзақ қашықтық + аз энергия','Ең арзан модуль','Ең кең тараған'],ans:1,exp:'LoRaWAN — Long Range WAN, 10-15 км қашықтыққа аз энергиямен жіберуге мүмкіндік береді.'},
+  {q:'BLE нені білдіреді?',opts:['Basic LAN Ethernet','Bluetooth Low Energy','Broadband Link Extension','Binary Logic Engine'],ans:1,exp:'BLE — Bluetooth Low Energy, аз энергия тұтынатын Bluetooth нұсқасы.'},
+  {q:'Смарт үй автоматизациясы үшін ең тиімді протокол?',opts:['Wi-Fi ғана','LoRaWAN','Zigbee/Z-Wave','NB-IoT'],ans:2,exp:'Zigbee/Z-Wave — смарт үй үшін арнайы жасалған, mesh топология, аз энергия.'},
+  {q:'Zigbee қандай топологияда жұмыс жасайды?',opts:['Star','Bus','Mesh','Ring'],ans:2,exp:'Zigbee mesh топологияда жұмыс жасайды — сигналды алға жібере алады.'},
+  {q:'NB-IoT ерекшелігі?',opts:['Тек Wi-Fi желісінде','Ұялы байланыс (4G/LTE) желісі арқылы IoT','Тек BLE-мен','Тек Zigbee-мен'],ans:1,exp:'NB-IoT — ұялы байланыс операторларының желісі арқылы IoT деректер жіберу.'}
+]},
+{id:'l10',type:'lecture',num:'Л-10',title:'AWS IoT Core платформасы',content:[
+  {kind:'text',title:'// AWS IoT Core',body:'<strong>AWS IoT Core</strong> — Amazon-ның кәсіби IoT платформасы. Миллиондаған құрылғыларды қосып, деректерді Lambda, DynamoDB, S3 сервистеріне жіберуге болады.'},
+  {kind:'list',color:'blue',title:'// AWS IoT сервистері',items:['IoT Core — MQTT Broker (TLS міндетті)','Thing Registry — IoT device тіркеу','Device Shadow — соңғы күйді сақтайды','IoT Rules — MQTT → Lambda/DynamoDB','Greengrass — Edge computing']},
+  {kind:'info',icon:'🔐',color:'orange',body:'<strong>AWS IoT TLS:</strong> AWS IoT Core X.509 сертификаттарды міндетті талап етеді. Тек сертификатпен байланыс орнатылады.'}
+],quiz:[
+  {q:'AWS IoT Device Shadow не үшін?',opts:['Файл сақтау','Офлайн кезде де device соңғы күйін сақтау','Lambda іске қосу','Шифрлау'],ans:1,exp:'Device Shadow — device офлайн болса да, соңғы күйін JSON форматта сақтайды.'},
+  {q:'AWS IoT Core-ге байланысу үшін не міндетті?',opts:['Тек пароль','X.509 сертификаттар + TLS','Тек API ключ','Тек IP'],ans:1,exp:'AWS IoT Core X.509 сертификаттар мен TLS шифрлауды міндетті талап етеді.'},
+  {q:'IoT Rules Engine не жасайды?',opts:['Сенсор оқиды','MQTT хабарламаларды AWS сервистеріне маршруттайды','Сертификат жасайды','Dashboard жасайды'],ans:1,exp:'IoT Rules Engine — MQTT-тен SQL-тәрізді сұрау жасап, Lambda, DynamoDB, S3-ке жібереді.'},
+  {q:'AWS Greengrass не береді?',opts:['Тек бұлтта өңдеу','Edge computing — Lambda функцияларды локальда іске қосу','Тек сақтау','Wi-Fi басқару'],ans:1,exp:'AWS Greengrass — Lambda функцияларды локальда (edge-те) іске қосуға мүмкіндік береді.'},
+  {q:'AWS IoT endpoint форматы?',opts:['iot.amazonaws.com','xxx.iot.region.amazonaws.com','api.aws.com','iot.aws.com'],ans:1,exp:'AWS IoT endpoint: {prefix}.iot.{region}.amazonaws.com форматында.'}
+]},
+{id:'l11',type:'lecture',num:'Л-11',title:'Firebase IoT платформасы',content:[
+  {kind:'text',title:'// Firebase дегеніміз не?',body:'<strong>Firebase</strong> — Google-дің бұлттық платформасы. Realtime Database — нақты уақытта деректер синхронизациясы жасайды. Тегін жоспар IoT прототиптері үшін жеткілікті.'},
+  {kind:'list',color:'blue',title:'// Firebase сервистері',items:['Realtime Database — нақты уақыт JSON синхрон','Firestore — масштабталатын NoSQL база','Cloud Functions — серверсіз бэкенд','Authentication — пайдаланушы кіру жүйесі','Hosting — веб-қолданба орналастыру']},
+  {kind:'code',title:'// ESP32 → Firebase жазу',code:'Firebase.setFloat(fbData, "/sensors/temp", 25.5);\nFirebase.setString(fbData, "/sensors/status", "OK");'},
+  {kind:'info',icon:'💚',color:'green',body:'<strong>Firebase тегін (Spark):</strong> 1 ГБ сақтау, 10 ГБ/ай трафик — IoT прототиптер үшін жеткілікті!'}
+],quiz:[
+  {q:'Firebase Realtime Database деректерді қандай форматта сақтайды?',opts:['SQL кесте','XML','JSON ағашы','CSV'],ans:2,exp:'Firebase Realtime Database — деректерді JSON ағашы форматында сақтайды.'},
+  {q:'Firebase тегін жоспары қалай аталады?',opts:['Free','Basic','Spark','Starter'],ans:2,exp:'Firebase тегін жоспары "Spark" деп аталады.'},
+  {q:'Firebase.setFloat() не жасайды?',opts:['Float мән оқиды','Firebase-ке float мән жазады','Байланыс тексереді','Деректер жояды'],ans:1,exp:'Firebase.setFloat(fbData, path, value) — Firebase-ке float мәнін жазады.'},
+  {q:'Firebase Authentication нені ұсынады?',opts:['Желі шифрлау','Google, Email, Phone арқылы пайдаланушы кіру','IoT сертификат','MQTT байланыс'],ans:1,exp:'Firebase Authentication — Email/Password, Google, Facebook, Phone т.б. арқылы кіру жүйесі.'},
+  {q:'Firebase Hosting не үшін?',opts:['Файл сақтау','Статикалық веб-қолданба орналастыру','Email жіберу','Video stream'],ans:1,exp:'Firebase Hosting — HTML/CSS/JS статикалық веб-қолданбаны орналастыруға мүмкіндік береді.'}
+]},
+{id:'l12',type:'lecture',num:'Л-12',title:'IoT қауіпсіздігі',content:[
+  {kind:'text',title:'// IoT қауіп-қатерлер',body:'2016 жылы Mirai ботнеті 600 000 IP камера мен роутерді жұқтырып, Twitter, Netflix, Spotify-ды бір күн сөндірді. IoT қауіпсіздігі — маңызды мәселе!'},
+  {kind:'list',color:'blue',title:'// OWASP IoT Top 5',items:['1. Әлсіз пароль (заводтық admin/admin)','2. TLS шифрлау жоқ (деректер ашық жіберіледі)','3. Ескірген firmware (жаңарту жоқ)','4. Жеткіліксіз физикалық қауіпсіздік','5. Желі сегментациясы жоқ (IoT жеке VLAN)']},
+  {kind:'info',icon:'🔐',color:'orange',body:'<strong>Minimum қауіпсіздік:</strong> HTTPS/TLS міндетті. Заводтық парольдерді ауыстырыңыз. IoT құрылғыларын жеке желіге бөліңіз.'}
+],quiz:[
+  {q:'Mirai ботнеті 2016 жылы не жасады?',opts:['Деректер ұрлады','IoT камераларды пайдаланып DDoS шабуыл жасады','Вирус тарады','Ақша ұрлады'],ans:1,exp:'Mirai ботнеті 600 000+ IoT device-ті жұқтырып, Dyn DNS-ке DDoS шабуыл жасады.'},
+  {q:'TLS не үшін қажет IoT-та?',opts:['Жылдамдықты арттыру','Деректерді шифрлап қорғау','Энергия үнемдеу','Байланыс орнату'],ans:1,exp:'TLS — деректерді тасымалдау кезінде шифрлайды, тыңдаудан қорғайды.'},
+  {q:'IoT қауіпсіздігінің ең жиі проблемасы?',opts:['Жылдамдық аз','Заводтық паролдерді ауыстырмау','Сенсор қымбат','Батарея аз'],ans:1,exp:'Заводтық "admin/admin" паролдерін ешқашан ауыстырмау — IoT-та ең жиі кездесетін қауіпсіздік қателігі.'},
+  {q:'Желі сегментациясы (VLAN) IoT-та не береді?',opts:['Жылдамдық','IoT device-тер мен негізгі желіні бөліп, шабуыл таралуын шектеу','Арзандату','Энергия үнемдеу'],ans:1,exp:'VLAN арқылы IoT device-тер жеке желіде болса, бір device жұқса — негізгі желіге таралмайды.'},
+  {q:'OTA (Over-the-Air) жаңарту не береді?',opts:['Жылдамдық','Қашықтан firmware жаңарту — қауіпсіздік жамаулары','Жаңа сенсор','Батарея зарядтау'],ans:1,exp:'OTA — физикалық қолдаусыз, желі арқылы firmware жаңарту, жаңа қауіпсіздік жамаулары жылдам таралады.'}
+]},
+{id:'l13',type:'lecture',num:'Л-13',title:'Node-RED және деректер ағыны',content:[
+  {kind:'text',title:'// Node-RED дегеніміз не?',body:'<strong>Node-RED</strong> — IBM жасаған визуалды бағдарламалау ортасы. Нодтарды тізбектеп қосу арқылы IoT ағындарын жасайды. Код жазбай-ақ!'},
+  {kind:'list',color:'blue',title:'// Node-RED мүмкіндіктері',items:['MQTT In/Out — сенсор деректер оқу/жіберу','Function — JavaScript логика жазу','Dashboard UI — gauge, chart, button','HTTP — REST API жасау','Email/Telegram — хабарландырулар']},
+  {kind:'code',title:'// Node-RED flow мысалы',code:'[MQTT In] → [Function: temp > 28] → [MQTT Out: fan/on]\n[MQTT In] → [Dashboard Gauge] → [Chart History]'},
+  {kind:'info',icon:'🌐',color:'green',body:'<strong>Node-RED орнату:</strong> npm install -g node-red → node-red → браузерде http://localhost:1880'}
+],quiz:[
+  {q:'Node-RED веб-интерфейсі қай портта?',opts:['80','3000','1880','8080'],ans:2,exp:'Node-RED веб-интерфейсі 1880 портта жұмыс жасайды: http://localhost:1880.'},
+  {q:'Node-RED Function нодасы қандай тілде жазылады?',opts:['Python','JavaScript','C++','Java'],ans:1,exp:'Node-RED Function нодасы JavaScript тілінде жазылады.'},
+  {q:'MQTT In нодасы не жасайды?',opts:['Хабарлама жібереді','Топикке жазылып хабарлама алады','HTTP сұрау жасайды','Файл оқиды'],ans:1,exp:'MQTT In — белгілі MQTT топикке Subscribe болып, хабарламаларды ағынға беретін нод.'},
+  {q:'Node-RED Dashboard UI не береді?',opts:['Тек код','Gauge, chart, button кіріктірілген интерфейс','Тек email','Тек файл'],ans:1,exp:'Node-RED Dashboard UI — gauge, chart, button, text сияқты визуалды компоненттерді ұсынады.'},
+  {q:'msg.payload Node-RED-те нені білдіреді?',opts:['Хабарлама уақыты','Нодтар арасындағы негізгі деректер','Нод аты','Байланыс адресі'],ans:1,exp:'msg.payload — нодтар арасындағы негізгі деректер, барлық нодтар осымен жұмыс жасайды.'}
+]},
+{id:'l14',type:'lecture',num:'Л-14',title:'Деректерді сақтау және аналитика',content:[
+  {kind:'text',title:'// IoT деректер базалары',body:'IoT сенсор деректері — уақыт қатарлары (time-series). Оларды сақтауға <strong>InfluxDB</strong>, талдауға <strong>Grafana</strong>, жай базаларға <strong>SQLite/MySQL</strong> ыңғайлы.'},
+  {kind:'list',color:'blue',title:'// Деректер базасы таңдау',items:['SQLite — кішкентай жобалар, локальды сақтау','MySQL/PostgreSQL — орташа жобалар','InfluxDB — уақыт қатарлары үшін арнайы','MongoDB — икемді JSON деректер','Firebase RTDB — нақты уақыт синхрон']},
+  {kind:'code',title:'// Python SQLite',code:'import sqlite3\nconn = sqlite3.connect("iot.db")\ncursor = conn.cursor()\ncursor.execute("INSERT INTO sensors VALUES(?,?,?)",(temp,hum,timestamp))'},
+  {kind:'info',icon:'📈',color:'blue',body:'<strong>Grafana:</strong> InfluxDB + Grafana — IoT мониторинг үшін ең кең тараған комбинация. Дашборд + Alert жіберу мүмкіндігі бар.'}
+],quiz:[
+  {q:'InfluxDB қандай деректер үшін оңтайланған?',opts:['Реляциялық деректер','Time-series (уақыт қатарлары)','Графтық деректер','Мәтін деректер'],ans:1,exp:'InfluxDB — time-series деректер базасы, уақыт белгісімен сақталатын IoT деректеріне арналған.'},
+  {q:'SQLite артықшылығы?',opts:['Ең жылдам','Кішкентай, локальды, орнату қажет емес','Ең қауіпсіз','Ең масштабталатын'],ans:1,exp:'SQLite — кішкентай, бір файлдық база, Python стандартты кітапханасында бар, орнату қажет емес.'},
+  {q:'Grafana не үшін қолданылады?',opts:['Деректер жіберу','Деректерді визуализациялау (дашборд, график)','Файл сақтау','API жасау'],ans:1,exp:'Grafana — деректерді визуализациялауға арналған платформа: графиктер, gauge, дашборд, alert.'},
+  {q:'IoT деректері time-series болу себебі?',opts:['Деректер үлкен','Деректер уақыт белгісімен жиналады','Деректер бинарлы','Деректер шифрланған'],ans:1,exp:'IoT сенсор деректері уақыт белгісімен (timestamp) үздіксіз жиналады — бұл time-series деректер.'},
+  {q:'MongoDB IoT-та не береді?',opts:['Тек SQL сұрауы','Икемді JSON форматты схемасыз деректер сақтау','Тек уақыт деректері','Тек бинарлы файлдар'],ans:1,exp:'MongoDB — JSON-тәрізді документ моделі, схема міндетті емес, IoT деректер икемді сақтауға ыңғайлы.'}
+]},
+{id:'l15',type:'lecture',num:'Л-15',title:'IoT келешегі және тенденциялар',content:[
+  {kind:'text',title:'// IoT-тың болашағы',body:'2030 жылға қарай 125 миллиард+ қосылған құрылғы болады деп болжанады. 5G, AI, Matter протоколы — IoT-ты мүлдем жаңа деңгейге шығарады.'},
+  {kind:'list',color:'blue',title:'// 2025-2030 тенденциялары',items:['5G + IoT: 1 мс latency, 1 млн+ device/км²','Matter протоколы: Apple, Google, Amazon бірлескен стандарт','Digital Twin: физикалық нысанның виртуал нұсқасы','Edge AI: ChatGPT деңгейіндегі AI микроконтроллерде','Quantum IoT: постквантты криптография']},
+  {kind:'list',color:'green',title:'// Мансаптық мүмкіндіктер',items:['IoT Developer — $85,000–$130,000/жыл (АҚШ)','Embedded Engineer — аппараттық + бағдарламалық','IoT Architect — үлкен жүйе дизайны','IoT Security Specialist — өсіп жатқан сала','ML Engineer IoT — Edge AI мамандары сұранысы жоғары']},
+  {kind:'info',icon:'🎓',color:'blue',body:'<strong>Сіздің жолыңыз:</strong> Arduino → ESP32 → MQTT → Бұлт → ML. Әр қадам жаңа мүмкіндіктер ашады!'}
+],quiz:[
+  {q:'5G + IoT-тың басты артықшылығы?',opts:['Арзандату','Ultra-low latency (1мс) + жоғары device тығыздығы','Ең ұзақ қашықтық','Ең аз энергия'],ans:1,exp:'5G IoT үшін: 1 мс latency, 1M+ device/км², жоғары bandwidth — smart cities үшін маңызды.'},
+  {q:'Matter протоколы кімдер жасады?',opts:['Тек Apple','Тек Google','Apple, Google, Amazon, Samsung бірлесіп','Тек Microsoft'],ans:2,exp:'Matter — Connectivity Standards Alliance (CSA) бастауымен Apple, Google, Amazon, Samsung бірлескен ашық стандарт.'},
+  {q:'Digital Twin дегеніміз не?',opts:['Екі рет деректер сақтау','Физикалық нысанның нақты уақытта синхронданатын цифрлық моделі','Резервтік сервер','Жарты баға ұсыныс'],ans:1,exp:'Digital Twin — физикалық нысанның (зауыт, ғимарат) IoT деректерімен нақты уақытта синхрондалатын цифрлық модель.'},
+  {q:'Edge AI не береді?',opts:['Ең дәл болжам','Интернетсіз жұмыс, аз latency, деректер қорғауы','Ең арзан','Ең үлкен модель'],ans:1,exp:'Edge AI — деректерді бұлтқа жібермей локальда өңдейді: интернетсіз жұмыс, жеке деректер қорғалады.'},
+  {q:'IoT Developer АҚШ-та орта жалақысы?',opts:['$20,000','$50,000','$85,000-$130,000','$500,000'],ans:2,exp:'2025 жылы АҚШ-та IoT Developer орта жалақысы $85,000–$130,000/жыл аралығында.'}
+]},
+
+// --- SEMINARS (30) ---
+...[
+['С-01','ESP32 орнату және "Hello World"',
+ [['ESP32 Arduino IDE-де баптау','// Іске қосу','ESP32-ні Arduino IDE-ге баптаңыз: File → Preferences → Additional Board URLs жолына ESP32 URL енгізіп, Board Manager-дан ESP32 орнатыңыз.'],
+  ['Serial Monitor арқылы шығару','// Тапсырма 1',`void setup() {\n  Serial.begin(115200);\n  Serial.println("Сәлем, IoT Әлемі!");\n}`],
+  ['LED жыпылықтату','// Тапсырма 2',`void loop() {\n  digitalWrite(2, HIGH);\n  delay(500);\n  digitalWrite(2, LOW);\n  delay(500);\n}`]],
+ [{q:'ESP32 нені басқару үшін пайдаланамыз?',opts:['Тек диспей','LED, сенсор, мотор секілді электронды компоненттерді','Тек дыбыс','Тек видео'],ans:1,exp:'ESP32 — LED, сенсор, мотор, дисплей сияқты компоненттерді басқаруға арналған микроконтроллер.'},
+  {q:'delay(500) нешінші секунд күтеді?',opts:['5 секунд','50 секунд','0.5 секунд','500 секунд'],ans:2,exp:'delay(500) = 500 миллисекунд = 0.5 секунд.'},
+  {q:'LED жандыру үшін қандай команда жазамыз?',opts:['digitalWrite(2, LOW)','analogRead(2)','digitalWrite(2, HIGH)','pinMode(2, INPUT)'],ans:2,exp:'digitalWrite(2, HIGH) — LED-ті жандырады (HIGH = электр беру).'},
+  {q:'Serial.println() не үшін пайдаланылады?',opts:['LED жандыру','Serial Monitor-ға мәтін шығару','Wi-Fi қосу','Батарея тексеру'],ans:1,exp:'Serial.println() — компьютердегі Serial Monitor терезесіне мәтін шығарады.'},
+  {q:'setup() функциясы қашан орындалады?',opts:['Үнемі орындалады','Тек бір рет, ESP32 іске қосылғанда','Кнопка басылғанда','Сенсор оқылғанда'],ans:1,exp:'setup() — ESP32 іске қосылғанда тек бір рет орындалады. Баптаулар осында жазылады.'}]],
+
+['С-02','DHT22 сенсорын қосу',
+ [['Компоненттер','// Не керек?','DHT22 сенсоры, 10 кОм резистор, Arduino Uno немесе ESP32, breadboard.'],
+  ['Схема','// Қосылым',`DHT22 Пин1(VCC) → 3.3V\nDHT22 Пин2(Data) → GPIO4 + 10kΩ → 3.3V\nDHT22 Пин4(GND) → GND`],
+  ['Код','// DHT22 оқу',`#include <DHT.h>\nDHT dht(4, DHT22);\nvoid loop() {\n  float t = dht.readTemperature();\n  float h = dht.readHumidity();\n  Serial.println(t);\n  delay(2000);\n}`]],
+ [{q:'DHT22 сенсоры нені өлшейді?',opts:['Тек жарық','Тек қысым','Температура және ылғалдылық','Тек CO2'],ans:2,exp:'DHT22 — температура мен ылғалдылықты бір уақытта өлшейтін сенсор.'},
+  {q:'dht.readTemperature() не қайтарады?',opts:['Ылғалдылық мәні','Температура мәні (Цельсий)','Қысым мәні','Жарық мәні'],ans:1,exp:'readTemperature() — температураны Цельсий дәрежесімен қайтарады.'},
+  {q:'DHT22-ні қай пинге қостық?',opts:['GPIO2','GPIO4','GPIO13','GPIO0'],ans:1,exp:'Кодта DHT dht(4, DHT22) деп жазылған — Data пині GPIO4-ке қосылған.'},
+  {q:'delay(2000) не үшін жазылады?',opts:['Жылдамдату үшін','DHT22 2 секунд сайын жаңа мән береді','LED жандыру үшін','Wi-Fi үшін'],ans:1,exp:'DHT22 сенсоры минималды 2 секунд сайын бір рет дұрыс деректер жібереді.'},
+  {q:'#include <DHT.h> не үшін?',opts:['Wi-Fi кітапханасы','DHT сенсорымен жұмыс жасауға арналған кітапхана','Дисплей кітапханасы','MQTT кітапханасы'],ans:1,exp:'#include <DHT.h> — DHT11/DHT22 сенсорларын оңай оқуға арналған кітапхананы қосады.'}]],
+
+['С-03','Потенциометр және PWM',
+ [['Мақсат','// Тапсырма','Потенциометрмен LED жарықтығын реттеу. map() функциясын үйрену.'],
+  ['Схема','// Қосылым',`Потенциометр: сол → 3.3V, оң → GND, орта → GPIO34\nLED: анод → GPIO9 (PWM) → 220Ом → GND`],
+  ['Код','// PWM басқару',`int pot = analogRead(34);\nint bright = map(pot,0,4095,0,255);\nanalogWrite(9, bright);`]],
+ [{q:'Потенциометр не үшін пайдаланылады?',opts:['Температура өлшеу','Қолмен реттелетін кедергі — LED жарықтығын өзгерту','Интернетке қосылу','Уақытты анықтау'],ans:1,exp:'Потенциометр — айналдырғанда кедергі өзгеретін компонент. LED жарықтығын реттеуге пайдаланамыз.'},
+  {q:'analogWrite(9, 0) нені білдіреді?',opts:['LED толық жанады','LED өшіп тұрады','LED жыпылықтайды','Пин оқылады'],ans:1,exp:'analogWrite(9, 0) — 0 мәні = LED толық өшік.'},
+  {q:'analogWrite(9, 255) нені білдіреді?',opts:['LED өшіп тұрады','LED толық жанады (ең жарық)','LED баяу жанады','LED жыпылықтайды'],ans:1,exp:'analogWrite(9, 255) — 255 мәні = LED толық жанған (максималды жарықтық).'},
+  {q:'map() функциясы не үшін?',opts:['Картаны сызу','Бір сан ауқымын екіншісіне айналдыру','Деректер жіберу','Сенсор оқу'],ans:1,exp:'map() — мысалы 0-4095 ауқымын 0-255 ауқымына пропорционалды түрде айналдырады.'},
+  {q:'PWM нені басқаруға мүмкіндік береді?',opts:['Тек Wi-Fi сигналы','LED жарықтығы, мотор жылдамдығы сияқты аналогтық шамалар','Тек температура','Тек байланыс'],ans:1,exp:'PWM (Pulse Width Modulation) — LED жарықтығын, мотор жылдамдығын реттеуге мүмкіндік береді.'}]],
+
+['С-04','HC-SR04 қашықтық сенсоры',
+ [['Мақсат','// Тапсырма','Ультрадыбыстық сенсормен қашықтықты өлшеп, buzzer арқылы ескерту жасау.'],
+  ['Схема','// Қосылым',`HC-SR04: VCC→5V, GND→GND\n  TRIG → GPIO5\n  ECHO → GPIO18`],
+  ['Код','// Қашықтықты есептеу',`long duration;\ndigitalWrite(5, HIGH); delayMicroseconds(10);\ndigitalWrite(5, LOW);\nduration = pulseIn(18, HIGH);\nfloat cm = duration * 0.034 / 2;`]],
+ [{q:'HC-SR04 сенсоры не өлшейді?',opts:['Температура','Ылғалдылық','Қашықтық (ультрадыбыс арқылы)','Жарық деңгейі'],ans:2,exp:'HC-SR04 — ультрадыбыстық толқын жіберіп, кері оралу уақытын өлшеп, қашықтықты анықтайды.'},
+  {q:'HC-SR04-тің өлшеу ауқымы қандай?',opts:['0-1 см','2 см - 4 метр','10-100 метр','1-10 км'],ans:1,exp:'HC-SR04 стандартты өлшеу ауқымы — 2 см-ден 4 метрге дейін.'},
+  {q:'Неге нәтижені 2-ге бөлеміз?',opts:['Дәлдік үшін','Дыбыс бара да, қайта да жүреді — жалпы жол екі есе артық','Секундқа айналдыру','Формула осылай'],ans:1,exp:'Дыбыс нысанға бара да, кері қайта да келеді — екі жол. Қашықтық = (барлық уақыт / 2) × жылдамдық.'},
+  {q:'TRIG пиніне не жіберіледі?',opts:['Тұрақты HIGH сигнал','Қысқа HIGH импульс (10 мкс)','Аналогтық сигнал','Ештеңе'],ans:1,exp:'TRIG пиніне 10 мкс HIGH импульс жіберілсе — сенсор ультрадыбыс шығарады.'},
+  {q:'Дыбыс жылдамдығы шамамен қанша?',opts:['34 м/с','340 м/с','3400 м/с','1 м/с'],ans:1,exp:'Дыбыс ауада ~340 м/с жылдамдықта таралады. Кодта 0.034 см/мкс деп пайдаланылады.'}]],
+
+['С-05','Кнопка мен LED логикасы',
+ [['Мақсат','// Тапсырма','Кнопка басылғанда LED-ті Toggle жасау (қосу/өшіру). Debounce техникасын үйрену.'],
+  ['INPUT_PULLUP','// Негіз',`pinMode(2, INPUT_PULLUP);\n// Басылмаса → HIGH\n// Басылса → LOW (GND арқылы)`],
+  ['Toggle код','// Debounce',`bool ledOn = false;\nvoid loop() {\n  bool btn = digitalRead(2);\n  if(btn==LOW){\n    ledOn = !ledOn;\n    digitalWrite(13, ledOn);\n    delay(200);\n  }\n}`]],
+ [{q:'Кнопка басылғанда LED-тің күйі қалай өзгереді?',opts:['Үнемі жанып тұрады','Үнемі өшіп тұрады','Жанса өшеді, өшсе жанады (Toggle)','Жыпылықтайды'],ans:2,exp:'Toggle — LED жанса өшіреміз, өшсе жандырамыз. Кнопка басылған сайын күй өзгереді.'},
+  {q:'INPUT_PULLUP режимінде кнопка басылмағанда пин қандай мән оқиды?',opts:['LOW (0)','HIGH (1)','500','0.5'],ans:1,exp:'INPUT_PULLUP — ішкі резистор пинді HIGH-ға тартады. Кнопка басылмаса — HIGH оқылады.'},
+  {q:'digitalRead(2) нені жасайды?',opts:['2-пинге ток береді','2-піннің HIGH немесе LOW екенін оқиды','2-пинді өшіреді','LED жандырады'],ans:1,exp:'digitalRead(pin) — пинде HIGH (1) немесе LOW (0) болғанын оқиды.'},
+  {q:'delay(200) debounce кодында не үшін?',opts:['LED жарқырату','Кнопка бірнеше рет сигнал бермесін деп аздап күту','Wi-Fi тексеру','Энергия үнемдеу'],ans:1,exp:'Кнопка басылғанда кейде бірнеше жалған сигнал болады. delay(200) соны болдырмайды.'},
+  {q:'!ledOn деген нені білдіреді?',opts:['ledOn мәнін жояды','ledOn мәнін керісінше жасайды: true болса false, false болса true','ledOn-ды 0-ға орнатады','ledOn-ды 1-ге орнатады'],ans:1,exp:'! — инверсия операторы. !true = false, !false = true. LED-тің күйін ауыстырамыз.'}]],
+
+['С-06','Servo мотор басқару',
+ [['Мақсат','// Тапсырма','Сервомоторды белгілі бұрышқа бұрып, автоматты есік ашқыш жасау.'],
+  ['Схема','// Қосылым',`Servo: VCC→5V, GND→GND, Сигнал→GPIO9`],
+  ['Код','// Servo.h',`#include <Servo.h>\nServo myServo;\nmyServo.attach(9);\nmyServo.write(0);   // Жабық\ndelay(1000);\nmyServo.write(90);  // Ашық`]],
+ [{q:'Сервомотор нені жасайды?',opts:['Тек айналады','Белгілі бұрышқа бұрылады (0-180°)','Тек жарық береді','Тек дыбыс шығарады'],ans:1,exp:'Сервомотор — берілген бұрышқа дәл бұрылатын мотор. 0-180° аралығында жұмыс жасайды.'},
+  {q:'myServo.write(90) не жасайды?',opts:['90 мс күту','Сервоны 90 градусқа бұру','Сервоны тоқтату','Серво жылдамдығын орнату'],ans:1,exp:'write(angle) — сервоны берілген бұрышқа бұрады. write(90) = 90 градус.'},
+  {q:'myServo.attach(9) не жасайды?',opts:['Сервоны 9 рет айналдырады','9-пинді сервомен байлайды','9 секунд күтеді','9 градус бұрады'],ans:1,exp:'attach(pin) — Servo объектісін белгілі пинмен байлайды, PWM сигнал сол пин арқылы жіберіледі.'},
+  {q:'Сервомотордың ең үлкен бұрышы?',opts:['90°','180°','270°','360°'],ans:1,exp:'Стандартты сервомотор 0-ден 180 градусқа дейін бұрыла алады.'},
+  {q:'#include <Servo.h> не үшін?',opts:['Wi-Fi кітапханасы','Сервомоторды оңай басқаруға арналған кітапхана','Дисплей кітапханасы','Bluetooth кітапханасы'],ans:1,exp:'Servo.h — Arduino мен ESP32-де сервомоторды оңай бұрышпен басқаруға арналған кітапхана.'}]],
+
+['С-07','I2C LCD дисплей',
+ [['Мақсат','// Тапсырма','I2C LCD 16x2 дисплейде температура мен ылғалдылықты көрсету.'],
+  ['Схема','// I2C қосылым',`LCD SDA → Arduino A4 (ESP32 GPIO21)\nLCD SCL → Arduino A5 (ESP32 GPIO22)\nLCD VCC → 5V, GND → GND`],
+  ['Код','// LCD жазу',`#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27,16,2);\nlcd.begin(); lcd.backlight();\nlcd.setCursor(0,0);\nlcd.print("Temp: 25.5C");`]],
+ [{q:'LCD 16x2 нені білдіреді?',opts:['16 жол, 2 баған','16 баған, 2 жол таңба','16 пиксель','16 секунд'],ans:1,exp:'LCD 16x2 — 2 жол, әр жолда 16 таңба сыятын дисплей.'},
+  {q:'lcd.print("Сәлем!") не жасайды?',opts:['Экранды тазалайды','Экранға "Сәлем!" мәтінін жазады','Жарықты өшіреді','Дисплейді іске қосады'],ans:1,exp:'lcd.print() — LCD экранының ағымдағы курсор орнына мәтін жазады.'},
+  {q:'lcd.clear() не жасайды?',opts:['Дисплейді өшіреді','Экрандағы барлық мәтінді өшіреді','Жарықты қосады','Жаңа жолға өтеді'],ans:1,exp:'lcd.clear() — LCD экранындағы барлық мәтінді өшіреді, курсорды басына қояды.'},
+  {q:'lcd.setCursor(0,1) қайда жазады?',opts:['1-жолдың 1-бағанына','2-жолдың 1-бағанына (row=1 = екінші жол)','Экран ортасына','Соңғы бағанға'],ans:1,exp:'setCursor(col, row): row=1 — екінші жол (0-ден басталады). col=0 — бірінші баған.'},
+  {q:'I2C протоколы неше сым пайдаланады?',opts:['1 сым','2 сым (SDA + SCL)','4 сым','6 сым'],ans:1,exp:'I2C — тек 2 сым: SDA (деректер) және SCL (сағат). Бұл өте үнемді!'}]],
+
+['С-08','OLED дисплей (SSD1306)',
+ [['Мақсат','// Тапсырма','SSD1306 OLED дисплейде графика және мәтін шығару.'],
+  ['Кітапхана','// Adafruit',`Adafruit_SSD1306 display(128, 64, &Wire, -1);\ndisplay.begin(SSD1306_SWITCHCAPVCC, 0x3C);\ndisplay.clearDisplay();\ndisplay.setTextSize(1);\ndisplay.setTextColor(WHITE);\ndisplay.setCursor(0,0);\ndisplay.println("SmartCode IoT!");\ndisplay.display();`],
+  ['Графика','// Сызу',`display.drawLine(0,0,127,63,WHITE);\ndisplay.drawRect(10,10,50,30,WHITE);\ndisplay.fillCircle(64,32,20,WHITE);`]],
+ [{q:'OLED LCD-ден қалай ерекшеленеді?',opts:['OLED кішірек','OLED өзі жарқырайды, артқы жарық қажет емес','OLED баяу','OLED қымбат'],ans:1,exp:'OLED — органикалық LED негізінде, өзі жарқырайды. LCD артқы жарық (backlight) арқылы жанады.'},
+  {q:'display.display() не үшін шақырылады?',opts:['Дисплейді өшіру','Буфердегі суретті экранға шығару','Дисплейді іске қосу','Жарықты реттеу'],ans:1,exp:'display.display() — жады буферіндегі деректерді нақты экранға шығарады. Осынсыз ештеңе көрінбейді.'},
+  {q:'SSD1306 OLED өлшемі?',opts:['64x32 пиксель','128x64 пиксель','320x240 пиксель','16x2 таңба'],ans:1,exp:'Стандартты SSD1306 OLED — 128 пиксель ені, 64 пиксель биіктігі.'},
+  {q:'display.clearDisplay() не жасайды?',opts:['Экранды өшіреді','Экран буферін тазалайды (ақ бетке айналдырады)','Дисплей жарығын өшіреді','Деректерді сақтайды'],ans:1,exp:'clearDisplay() — экран буферін тазалайды. display.display() шақырылғанда экран тазаланады.'},
+  {q:'display.setTextSize(2) не жасайды?',opts:['2 жол жазады','Мәтін өлшемін 2 есе үлкейтеді','2 таңба жазады','Мәтінді жояды'],ans:1,exp:'setTextSize(n) — мәтін өлшемін n есе үлкейтеді. 1 = стандарт, 2 = 2 есе үлкен.'}]],
+
+['С-09','ESP32 Bluetooth классикалық',
+ [['Мақсат','// Тапсырма','ESP32 Bluetooth Serial арқылы телефоннан LED басқару.'],
+  ['Код','// BT Serial',`#include <BluetoothSerial.h>\nBluetoothSerial BT;\nvoid setup(){\n  BT.begin("ESP32-SmartCode");\n}\nvoid loop(){\n  if(BT.available()){\n    char c = BT.read();\n    if(c=='1') digitalWrite(2, HIGH);\n    if(c=='0') digitalWrite(2, LOW);\n  }\n}`],
+  ['Тест','// Serial Bluetooth Terminal',`Android: "Serial Bluetooth Terminal" жүктеңіз\n1 жіберсеңіз → LED жанады\n0 жіберсеңіз → LED өшеді`]],
+ [{q:'Bluetooth Serial арқылы не жасаймыз?',opts:['Интернетке қосыламыз','Телефоннан ESP32-ге команда жіберіп LED басқарамыз','Температура өлшейміз','Файл сақтаймыз'],ans:1,exp:'Bluetooth Serial — телефоннан ESP32-ге символ жіберіп, LED немесе басқа компонентті басқаруға мүмкіндік береді.'},
+  {q:'BT.begin("ESP32-SmartCode") не жасайды?',opts:['Wi-Fi желісіне қосылады','Bluetooth-ты "ESP32-SmartCode" атымен іске қосады','Bluetooth өшіреді','Пароль орнатады'],ans:1,exp:'BT.begin(name) — Bluetooth Serial-ді берілген атпен іске қосады. Телефон осы атты табады.'},
+  {q:'BT.available() нені тексереді?',opts:['Bluetooth батареясы','Bluetooth арқылы оқуға дайын деректер бар ма','Сигнал күші','Қосылым саны'],ans:1,exp:'BT.available() — Bluetooth буферінде оқуға дайын деректер бар-жоқтығын тексереді.'},
+  {q:'Телефоннан "1" жібергенде не болады?',opts:['LED өшеді','LED жанады','Bluetooth өшеді','ESP32 тоқтайды'],ans:1,exp:'if(c=="1") digitalWrite(2, HIGH) — телефоннан "1" келсе LED GPIO2 жанады.'},
+  {q:'Bluetooth және Wi-Fi айырмашылығы?',opts:['Bluetooth жылдамырақ','Wi-Fi ұзағырақ қашықтыққа, интернет беруге арналған','Bluetooth арзанырақ','Айырмашылық жоқ'],ans:1,exp:'Wi-Fi — интернетке қосылу, ұзақ қашықтық. Bluetooth — жақын аралық (10м), телефон-құрылғы байланысы.'}]],
+
+['С-10','BLE (Bluetooth Low Energy)',
+ [['Мақсат','// Тапсырма','ESP32 BLE Server жасап, nRF Connect қолданбасымен деректер оқу.'],
+  ['BLE Server','// Код',`#include <BLEDevice.h>\n#include <BLEServer.h>\n// BLE Server іске қосу\nBLEDevice::init("SmartCode-BLE");\nBLEServer *pServer = BLEDevice::createServer();`],
+  ['Тест','// nRF Connect',`Android/iOS: "nRF Connect" жүктеңіз\nESP32-ді іздеп, қосылыңыз\nCharacteristic мәнін оқыңыз`]],
+ [{q:'BLE нені білдіреді?',opts:['Big LED Energy','Bluetooth Low Energy (аз энергия)','Basic LAN Ethernet','Broadband Link Extension'],ans:1,exp:'BLE — Bluetooth Low Energy, яғни аз энергия тұтынатын Bluetooth нұсқасы.'},
+  {q:'BLE кәдімгі Bluetooth-тан қандай артықшылығы бар?',opts:['Жылдамырақ','Аз энергия тұтынады — батарея жобалары үшін тиімді','Ұзағырақ қашықтық','Арзанырақ'],ans:1,exp:'BLE аз энергия тұтынады — фитнес трекер, сенсор секілді батареямен жұмыс жасайтын жобаларға тиімді.'},
+  {q:'nRF Connect қолданбасы не үшін?',opts:['Wi-Fi тексеру','BLE device-тарды іздеп, деректерін оқу (тестілеу)','GPS бақылау','SMS жіберу'],ans:1,exp:'nRF Connect — BLE device-тарды тестілеуге арналған қолданба. Characteristic мәндерін оқиды.'},
+  {q:'ESP32 BLE жасауда BLEDevice::init() не жасайды?',opts:['Деректер жібереді','BLE жүйесін берілген атпен іске қосады','Bluetooth өшіреді','Батарея тексереді'],ans:1,exp:'BLEDevice::init("name") — ESP32-де BLE жүйесін іске қосады, device атын орнатады.'},
+  {q:'BLE IoT-та қай жобаларға ыңғайлы?',opts:['Жоғары жылдамдықты бейнебайланысқа','Батареямен жұмыс жасайтын сенсорлар мен трекерлерге','Тек ойын контроллерлеріне','Тек дыбыс жіберуге'],ans:1,exp:'BLE — аз энергия мен жақын қашықтықтағы байланыс үшін тиімді: фитнес трекер, ауа сапасы сенсоры т.б.'}]],
+
+['С-11','Wi-Fi веб-сервер',
+ [['Мақсат','// Тапсырма','ESP32-де веб-сервер жасап, браузерден сенсор деректерін оқу.'],
+  ['Веб-сервер','// Код',`#include <WiFi.h>\n#include <WebServer.h>\nWebServer server(80);\nserver.on("/", [](){\n  server.send(200,"text/html","<h1>Temp: 25C</h1>");\n});\nserver.begin();`],
+  ['JSON API','// REST мысалы',`server.on("/data", [](){\n  server.send(200,"application/json","{\"temp\":25.5}");\n});`]],
+ [{q:'WebServer server(80) нені білдіреді?',opts:['80 МГц жылдамдық','HTTP стандарт порты 80-де веб-сервер жасайды','80 байт жады','80 пайдаланушы'],ans:1,exp:'HTTP стандартты порты — 80. Браузер сайтқа кіргенде автоматты 80 портты пайдаланады.'},
+  {q:'Браузерде ESP32 сайтына кіру үшін не жазамыз?',opts:['google.com','ESP32-нің IP мекенжайы (мысалы 192.168.1.105)','localhost','arduino.cc'],ans:1,exp:'ESP32 IP мекенжайын Serial Monitor-дан алып, браузерде http://192.168.1.105 деп кіреміз.'},
+  {q:'server.begin() не жасайды?',opts:['Wi-Fi қосады','Веб-серверді іске қосады, сұрауларды тыңдай бастайды','LED жандырады','Деректер сақтайды'],ans:1,exp:'server.begin() — HTTP серверді іске қосады. Енді браузерден кіруге болады.'},
+  {q:'server.handleClient() loop()-да не үшін?',opts:['Wi-Fi тексеру','Браузерден келген сұрауларды өңдеу','LED басқару','Уақыт санау'],ans:1,exp:'server.handleClient() — браузерден келген HTTP сұрауларды тыңдап өңдейді. Болмаса сервер жауап бермейді.'},
+  {q:'ESP32 веб-сервері арқылы не жасай аламыз?',opts:['Тек мәтін көрсету','Браузерден LED, реле, сенсор деректерін бақылау және басқару','Тек файл сақтау','Тек интернет серфинг'],ans:1,exp:'ESP32 веб-сервері — браузерден сенсор деректерін оқуға, LED немесе реле басқаруға мүмкіндік береді.'}]],
+
+['С-12','MQTT ESP32 іске асыру',
+ [['Мақсат','// Тапсырма','ESP32-ден MQTT арқылы деректер жіберу. PubSubClient кітапханасы.'],
+  ['Код','// MQTT Publisher',`#include <PubSubClient.h>\nWiFiClient espClient;\nPubSubClient mqtt(espClient);\nmqtt.setServer("192.168.1.100",1883);\nmqtt.connect("ESP32_Device");\nmqtt.publish("home/temp","25.5");`],
+  ['Subscribe','// Хабарлама алу',`mqtt.subscribe("home/led");\nvoid callback(char* topic, byte* payload, unsigned int len){\n  Serial.println((char)payload[0]);\n}`]],
+ [{q:'mqtt.publish("home/temp","25.5") не жасайды?',opts:['"home/temp" топикке жазылады','"home/temp" топикке "25.5" мәнін жібереді','Деректерді жояды','Байланыс тексереді'],ans:1,exp:'publish(topic, message) — берілген топикке хабарлама жібереді. Subscriber-лер оны алады.'},
+  {q:'MQTT-та Publisher нің міндеті?',opts:['Деректер алу','Топикке деректер жіберу','Broker болу','Топик жасау'],ans:1,exp:'Publisher — MQTT топикке деректер жіберуші. ESP32 сенсор деректерін broker-ге жібереді.'},
+  {q:'mqtt.subscribe("home/led") не жасайды?',opts:['"home/led" топикке хабарлама жібереді','"home/led" топикті тыңдауға жазылады','LED жандырады','Топикті жояды'],ans:1,exp:'subscribe(topic) — берілген топикке жазылады. Хабарлама келсе callback функция шақырылады.'},
+  {q:'MQTT Broker нені жасайды?',opts:['Сенсор оқиды','Publisher-ден алып, Subscriber-ге жеткізеді (делдал)','LED басқарады','Деректер базасы'],ans:1,exp:'MQTT Broker — хабарламаларды Publisher-ден алып, сол топикке жазылған Subscriber-лерге жеткізеді.'},
+  {q:'PubSubClient кітапханасы не үшін?',opts:['Wi-Fi байланысы','ESP32-де MQTT хаттамасын пайдалануға'],ans:1,exp:'PubSubClient — Arduino/ESP32-де MQTT Publish/Subscribe жасауға арналған кітапхана.'}]],
+
+['С-13','Node-RED дашборды',
+ [['Мақсат','// Тапсырма','Node-RED-те MQTT арқылы сенсор деректерін оқып, дашборд жасау.'],
+  ['Flow','// Нодтар тізбегі',`[MQTT In] → [JSON Parse] → [Gauge] (температура)\n[MQTT In] → [Chart] (тарихи график)\n[Button] → [MQTT Out] (LED басқару)`],
+  ['Орнату','// Dashboard',`npm install node-red-dashboard\n# Node-RED қайта іске қосу\n# http://localhost:1880/ui`]],
+ [{q:'Node-RED нені ұсынады?',opts:['Тек Python бағдарламалау','Визуалды блоктарды тізбектеп IoT жүйелерін жасау','Тек веб-дизайн','Тек деректер базасы'],ans:1,exp:'Node-RED — визуалды бағдарламалау: нодтарды (блоктарды) тізбектеп IoT ағындарын жасайды. Код аз!'},
+  {q:'Node-RED дашборды қай адресте ашылады?',opts:['http://localhost:1880','http://localhost:1880/ui','http://localhost:3000','http://localhost:8080'],ans:1,exp:'Node-RED Dashboard — http://localhost:1880/ui адресінде жұмыс жасайды.'},
+  {q:'Gauge нод нені жасайды?',opts:['Кнопка жасайды','Сенсор мәнін шкала (дөңгелек индикатор) ретінде көрсетеді','Email жібереді','Файл сақтайды'],ans:1,exp:'Dashboard Gauge — аналог шкала, температура немесе ылғалдылық мәндерін визуал түрде көрсетеді.'},
+  {q:'MQTT In нодасы нені жасайды?',opts:['Хабарлама жібереді','Белгілі MQTT топикті тыңдап, деректерді алға жібереді','Файл оқиды','Email жібереді'],ans:1,exp:'MQTT In — берілген MQTT топикке жазылып, хабарламаларды ағынға беретін нод.'},
+  {q:'Node-RED-те нодтарды қалай байланыстырамыз?',opts:['Код жазып','Нодтарды мышпен сымдар (wire) арқылы қосып','Email жіберіп','Команда жолынан'],ans:1,exp:'Node-RED — визуалды, нодтарды мышпен сымдар арқылы байланыстырамыз. Код жазудың қажеті аз.'}]],
+
+['С-14','Python Flask REST API',
+ [['Мақсат','// Тапсырма','Python Flask арқылы IoT REST API жасау. ESP32-ден деректер қабылдау.'],
+  ['Код','// Flask API',`from flask import Flask, request, jsonify\napp = Flask(__name__)\ndata = []\n@app.route('/data', methods=['POST'])\ndef save():\n    d = request.get_json()\n    data.append(d)\n    return jsonify({'ok':True})\napp.run(port=5000)`],
+  ['ESP32','// HTTP POST',`HTTPClient http;\nhttp.begin("http://192.168.1.100:5000/data");\nhttp.addHeader("Content-Type","application/json");\nhttp.POST("{\"temp\":25.5}");`]],
+ [{q:'Flask нені жасауға арналған?',opts:['Тек HTML беттер','Python тілінде веб-сервер және API жасауға','Тек деректер базасы','Тек сурет өңдеу'],ans:1,exp:'Flask — Python-да веб-сервер және REST API жасауға арналған жеңіл фреймворк.'},
+  {q:'app.run(port=5000) нені білдіреді?',opts:['5000 мс күту','Flask серверді 5000 портта іске қосу','5000 байт жіберу','5000 сұрау қабылдау'],ans:1,exp:'app.run(port=5000) — Flask серверді localhost:5000 портта іске қосады.'},
+  {q:'Flask орнату командасы?',opts:['npm install flask','pip install flask','apt install flask','brew install flask'],ans:1,exp:'pip install flask — Python пакет менеджері (pip) арқылы Flask орнатылады.'},
+  {q:'POST сұрауы не үшін пайдаланылады?',opts:['Деректерді оқу','Серверге жаңа деректер жіберу','Деректерді жою','Байланыс тексеру'],ans:1,exp:'HTTP POST — серверге жаңа деректер жіберу үшін. ESP32 сенсор деректерін POST арқылы жібереді.'},
+  {q:'jsonify({"ok": True}) нені жасайды?',opts:['JSON файл сақтайды','Python dict-ті JSON HTTP жауабына айналдырады','Деректер базасына жазады','Email жібереді'],ans:1,exp:'Flask jsonify() — Python объектісін JSON форматты HTTP жауабына айналдырады.'}]],
+
+['С-15','InfluxDB + Grafana',
+ [['Мақсат','// Тапсырма','Docker арқылы InfluxDB + Grafana орнатып, IoT мониторинг дашборды жасау.'],
+  ['Docker','// Іске қосу',`docker run -d -p 8086:8086 --name influxdb influxdb:2.0\ndocker run -d -p 3000:3000 --name grafana grafana/grafana\n# InfluxDB: http://localhost:8086\n# Grafana: http://localhost:3000`],
+  ['Python','// Деректер жазу',`from influxdb_client import InfluxDBClient, Point\npoint = Point("sensor").field("temp",25.5)\nwrite_api.write(bucket="iot", record=point)`]],
+ [{q:'InfluxDB не үшін пайдаланылады?',opts:['Видео сақтау','Уақыт белгісімен жиналған IoT деректерді сақтау','Тек мәтін сақтау','Тек сурет сақтау'],ans:1,exp:'InfluxDB — time-series (уақыт белгісімен) деректер базасы, IoT сенсор деректерін сақтауға арналған.'},
+  {q:'Grafana не үшін?',opts:['Деректерді жіберу','IoT деректерін сызба, график арқылы экранда көрсету','Деректер базасы','Email жіберу'],ans:1,exp:'Grafana — деректерді визуализациялайды: температура графигі, индикаторлар, дашбордтар.'},
+  {q:'InfluxDB стандартты порты?',opts:['3000','1880','8086','5000'],ans:2,exp:'InfluxDB 2.x — 8086 портта жұмыс жасайды.'},
+  {q:'Grafana стандартты порты?',opts:['8086','1880','3000','5000'],ans:2,exp:'Grafana — 3000 портта жұмыс жасайды. http://localhost:3000.'},
+  {q:'Docker не үшін пайдаланылады?',opts:['Код жазу','InfluxDB, Grafana сияқты бағдарламаларды жеңіл орнату және іске қосу','Тек Wi-Fi байланысы','LED басқару'],ans:1,exp:'Docker — бағдарламаларды контейнерде іске қосады. Бір команда арқылы InfluxDB немесе Grafana орнатып іске қосуға болады.'}]],
+
+['С-16','Firebase ESP32 интеграция',
+ [['Мақсат','// Тапсырма','ESP32-ден Firebase-ке деректер жіберу. Нақты уақытта деректерді браузерден бақылау.'],
+  ['Кітапхана','// Firebase ESP32',`#include <FirebaseESP32.h>\nFirebaseData fbData;\nFirebase.begin("project.firebaseio.com","secret");\nFirebase.setFloat(fbData,"/room1/temp",25.5);`],
+  ['Rules','// Firebase Rules (тест)',`{\n  "rules": {\n    ".read": true,\n    ".write": true\n  }\n}`]],
+ [{q:'Firebase нені ұсынады?',opts:['Тек файл сақтау','Нақты уақытта деректер синхронизациясы бар бұлттық база','Тек email жіберу','Тек GPS'],ans:1,exp:'Firebase Realtime Database — деректер өзгерсе барлық қосылған пайдаланушылар дереу жаңарады.'},
+  {q:'Firebase.setFloat() не жасайды?',opts:['Деректер оқиды','Firebase базасына float (ондық) мәнді жазады','Байланыс тексереді','Деректер жояды'],ans:1,exp:'Firebase.setFloat(fbData, path, value) — Firebase-ке float мәнін жазады.'},
+  {q:'Firebase-ті пайдалану үшін алдымен не керек?',opts:['Тек кітапхана орнату','console.firebase.google.com-да жоба жасау + Wi-Fi қосылымы','Тек ESP32 қосу','Тек Serial ашу'],ans:1,exp:'Firebase Console-да жоба жасап, host және secret алу керек. Содан кейін Firebase.begin() шақырылады.'},
+  {q:'Firebase Realtime Database деректерді қандай форматта сақтайды?',opts:['SQL кесте','Excel файл','JSON ағашы','XML файл'],ans:2,exp:'Firebase Realtime Database — деректерді JSON ағашы форматында сақтайды.'},
+  {q:'Firebase тегін жоспары IoT үшін жеткілікті ме?',opts:['Жоқ, тым аз','Иә, 1 ГБ сақтау + 10 ГБ/ай трафик — прототиптер үшін жеткілікті','Тек 1 MB','Тек 1 сенсор'],ans:1,exp:'Firebase Spark (тегін) — 1 ГБ сақтау, 10 ГБ/ай трафик береді. IoT прототиптер үшін жеткілікті.'}]],
+
+['С-17','OTA (Over-the-Air) жаңарту',
+ [['Мақсат','// Тапсырма','ESP32-ге Wi-Fi арқылы firmware жаңарту жасау. Arduino OTA кітапханасы.'],
+  ['Код','// ArduinoOTA',`#include <ArduinoOTA.h>\nArduinoOTA.setHostname("ESP32-SmartCode");\nArduinoOTA.begin();\n// loop-та:\nArduinoOTA.handle();`],
+  ['Жаңарту','// IDE арқылы',`Arduino IDE → Tools → Port → ESP32-SmartCode (WiFi)\nSketch → Upload\n# Жаңа firmware Wi-Fi арқылы жүктеледі!`]],
+ [{q:'OTA нені білдіреді?',opts:['Бір рет жаңарту','Wi-Fi арқылы USB-сіз программаны жаңарту (Over-the-Air)','Ескі жүйе','Bluetooth арқылы'],ans:1,exp:'OTA — Over-the-Air. ESP32-ні компьютерге USB-мен қоспай, Wi-Fi арқылы жаңа программа жүктеу.'},
+  {q:'OTA-ның ең үлкен артықшылығы?',opts:['Жылдамырақ жүктеу','Қашықтан жаңарту — USB кабель қажет емес','Арзанырақ','Дәлірек'],ans:1,exp:'OTA — ESP32 қолжетімсіз жерде (бөлме, биіктік) болса да Wi-Fi арқылы жаңартуға болады.'},
+  {q:'ArduinoOTA.handle() loop()-да не үшін?',opts:['Wi-Fi тексеру','OTA жаңарту сұрауларын үздіксіз тыңдау','LED басқару','Сенсор оқу'],ans:1,exp:'ArduinoOTA.handle() — OTA жаңарту сұрауларын тыңдайды. Болмаса OTA жұмыс жасамайды.'},
+  {q:'OTA-мен жаңарту үшін ESP32 нені талап етеді?',opts:['USB кабель','Wi-Fi желісіне қосылым','Bluetooth','SD карта'],ans:1,exp:'OTA — Wi-Fi желісі арқылы жұмыс жасайды. ESP32 желіге қосылған болса жеткілікті.'},
+  {q:'setHostname("ESP32-SmartCode") не жасайды?',opts:['Wi-Fi паролін орнатады','ESP32-ге желідегі ат береді — OTA-да осы атпен табылады','LED атын орнатады','Файл атын орнатады'],ans:1,exp:'setHostname() — ESP32-ге желідегі ат береді. Arduino IDE-де Tools → Port-та осы ат көрінеді.'}]],
+
+['С-18','Telegram Bot интеграция',
+ [['Мақсат','// Тапсырма','ESP32-ден Telegram Bot арқылы хабарландыру жіберу және командалар қабылдау.'],
+  ['Бот жасау','// BotFather',`1. Telegram → @BotFather → /newbot\n2. Бот аты мен username беріңіз\n3. Token алыңыз: 123456:ABCdef...\n4. @userinfobot → chat_id алыңыз`],
+  ['Код','// UniversalTelegramBot',`#include <UniversalTelegramBot.h>\nUniversalTelegramBot bot("TOKEN", secured);\nbot.sendMessage("CHAT_ID","Температура: 25C","");`]],
+ [{q:'Telegram Bot токенін қайдан аламыз?',opts:['Google-дан','Telegram-да @BotFather ботынан /newbot командасы арқылы','Смартфон параметрлерінен','Play Market-тан'],ans:1,exp:'Telegram @BotFather ботына /newbot командасын жіберсеңіз — бот жасап токен береді.'},
+  {q:'bot.sendMessage() не жасайды?',opts:['Хабарлама жояды','Telegram-ға хабарлама жібереді','Email жібереді','SMS жібереді'],ans:1,exp:'bot.sendMessage(chat_id, text) — берілген чатқа Telegram хабарласы жібереді.'},
+  {q:'Telegram Bot IoT-та не үшін пайдалы?',opts:['Файл сақтау','Сенсор ескертулері (температура асса хабарлама алу) мен алыстан басқару','Деректер базасы','Видео жіберу'],ans:1,exp:'Telegram Bot — температура асса, қозғалыс болса хабарлама алуға, сонымен қатар алыстан LED/реле басқаруға ыңғайлы.'},
+  {q:'chat_id нені білдіреді?',opts:['Бот аты','Telegram чатының жеке идентификаторы (нөмірі)','Хабарлама мазмұны','Bot токені'],ans:1,exp:'chat_id — Telegram чатының жеке нөмірі. Хабарлама дәл осы чатқа жіберіледі.'},
+  {q:'ESP32 Telegram-ға хабарлама жіберу үшін не қажет?',opts:['Тек Bluetooth','Wi-Fi интернет + Bot токені + Chat ID','Тек USB кабель','Тек SD карта'],ans:1,exp:'Telegram Bot API — интернет арқылы жұмыс жасайды. Wi-Fi + токен + chat_id міндетті.'}]],
+
+['С-19','Автоматты суару жүйесі',
+ [['Мақсат','// Тапсырма','Топырақ ылғалдылық сенсоры + реле + помпа арқылы автоматты суару жүйесі жасау.'],
+  ['Схема','// Қосылым',`Топырақ сенсоры: VCC→3.3V, GND→GND, A0→GPIO34\nРеле модулі: VCC→5V, GND→GND, IN→GPIO26\nПомпа: Реле арқылы 5В-ге қосылады`],
+  ['Логика','// Код',`int soil = analogRead(34);  // 0-4095\nif(soil > 2500){           // Құрғақ!\n  digitalWrite(26, HIGH);  // Помпа ON\n  delay(5000);\n  digitalWrite(26, LOW);   // Помпа OFF\n}`]],
+ [{q:'Топырақ ылғалдылық сенсорының мәні жоғары болса нені білдіреді?',opts:['Топырақ ылғалды','Топырақ құрғақ','Су тасты','Сенсор бұзылған'],ans:1,exp:'Топырақ құрғақ болса кедергі жоғары болады → аналогтық мән жоғары. Ылғалды болса мән төмен.'},
+  {q:'Реле не үшін қолданылады?',opts:['Температура өлшеу','Кішкентай сигналмен үлкен жүктемені (помпа, шам) қосу/өшіру','Wi-Fi байланысы','Деректер жіберу'],ans:1,exp:'Реле — GPIO-дан келген 3.3В сигналмен 5В/12В помпа немесе шамды басқаруға мүмкіндік береді.'},
+  {q:'Автоматты суару жүйесі қалай жұмыс жасайды?',opts:['Уақытқа қарай суарады','Топырақ құрғақ болса сенсор анықтап, помпаны іске қосады','Пайдаланушы түймесін басқанда','Температура жоғары болғанда'],ans:1,exp:'Сенсор топырақ ылғалдылығын өлшейді → құрғақ болса → реле арқылы помпа қосылады → суарылады.'},
+  {q:'delay(5000) суару кодында нені білдіреді?',opts:['5000 рет тексеру','5 секунд суару уақыты','5 минут күту','5 байт жіберу'],ans:1,exp:'delay(5000) = 5000 мс = 5 секунд. Помпа 5 секунд жұмыс жасайды, содан кейін өшеді.'},
+  {q:'analogRead(34) не оқиды?',opts:['GPIO34 пинінің цифрлық мәнін','GPIO34 пинінің аналогтық мәнін (0-4095)','Wi-Fi күйін','Батарея деңгейін'],ans:1,exp:'analogRead(34) — GPIO34 пинінің аналогтық мәнін оқиды. Топырақ сенсоры осы пинге қосылған.'}]],
+
+['С-20','GPS трекер',
+ [['Мақсат','// Тапсырма','NEO-6M GPS модулі + ESP32 арқылы орын трекері жасау.'],
+  ['Схема','// GPS қосылым',`NEO-6M TX → ESP32 GPIO16 (RX)\nNEO-6M RX → ESP32 GPIO17 (TX)\nNEO-6M VCC → 3.3V\nNEO-6M GND → GND`],
+  ['Код','// TinyGPS++',`#include <TinyGPS++.h>\nTinyGPSPlus gps;\nif(gps.location.isValid()){\n  double lat = gps.location.lat();\n  double lng = gps.location.lng();\n}`]],
+ [{q:'GPS модулі не үшін пайдаланылады?',opts:['Температура өлшеу','Жер бетіндегі орынды (координаттарды) анықтау','Интернетке қосылу','Дыбыс шығару'],ans:1,exp:'GPS — спутниктер арқылы жер бетіндегі дәл орынды (latitude, longitude) анықтайды.'},
+  {q:'gps.location.lat() нені береді?',opts:['Бойлам мәні','Ендік (Latitude) координатасы','Биіктік','Жылдамдық'],ans:1,exp:'gps.location.lat() — ендік (latitude) координатасын береді. lng() — бойлам (longitude).'},
+  {q:'GPS ішкі кеңістікте жұмыс жасай ала ма?',opts:['Иә, жақсы жұмыс жасайды','Жоқ — ашық аспан, спутниктен тікелей сигнал қажет','Тек Wi-Fi болса','Кез-келген жерде'],ans:1,exp:'GPS спутниктен тікелей сигнал қажет. Ғимарат ішінде немесе жер астында жұмыс жасамайды.'},
+  {q:'TinyGPS++ кітапханасы не үшін?',opts:['Wi-Fi байланысы','GPS-тен келетін NMEA деректерін оңай оқуға арналған','LED басқару','Дисплей үшін'],ans:1,exp:'TinyGPS++ — GPS модулінен келетін NMEA форматты деректерді lat, lng, жылдамдық, уақытқа оңай парсинг жасайды.'},
+  {q:'GPS трекер қандай жобаларда пайдалы?',opts:['Тек ғарыш','Автомобиль, велосипед, адам орнын бақылайтын жобаларда','Тек теңіз','Тек ұшақта'],ans:1,exp:'GPS трекер — автомобиль, велосипед, хайуанаттар, балалар немесе мүлік орнын бақылайтын жобаларда пайдалы.'}]],
+
+['С-21','Ауа сапасы мониторингі',
+ [['Мақсат','// Тапсырма','CO2 (MH-Z19B) + BME280 сенсорлары арқылы ауа сапасын өлшеп, деректерді жіберу.'],
+  ['CO2','// MH-Z19B',`#include <MHZ19.h>\nMHZ19 mhz;\nint co2 = mhz.getCO2(); // ppm`],
+  ['Деңгейлер','// CO2 нормалары',`400-600 ppm  → Таза ауа\n600-800 ppm  → Жақсы\n800-1200 ppm → Ескерту\n1200+ ppm   → Нашар, желдет!`]],
+ [{q:'MH-Z19B сенсоры нені өлшейді?',opts:['Температура','Ылғалдылық','CO2 концентрациясы (ppm)','Жарық деңгейі'],ans:2,exp:'MH-Z19B — CO2 газының концентрациясын ppm-де (миллионға бір бөлік) өлшейді.'},
+  {q:'CO2 400 ppm болса ауа қандай?',opts:['Өте нашар','Ескерту деңгейі','Таза ауа (норма)','Қауіпті'],ans:2,exp:'400-600 ppm — таза ауа нормасы. Сыртта шамамен 400 ppm CO2 болады.'},
+  {q:'CO2 1500 ppm болса не жасау керек?',opts:['Ештеңе жасамауға болады','Бөлмені желдету керек','Дереу шығу керек','Сенсорды өшіру'],ans:1,exp:'1200+ ppm — нашар деңгей. Бөлмені желдету керек. Шаршау, бас ауруы пайда болуы мүмкін.'},
+  {q:'BME280 нені өлшейді?',opts:['Тек температура','CO2 + жарық','Температура + ылғалдылық + атмосфералық қысым','Тек қысым'],ans:2,exp:'BME280 — температура, ылғалдылық және атмосфералық қысымды бір сенсормен өлшейді.'},
+  {q:'Ауа сапасы мониторингі қай жерлерде пайдалы?',opts:['Тек зауытта','Мектеп, кеңсе, үй — адамдар болатын кез-келген кеңістікте','Тек тау басында','Тек зертханада'],ans:1,exp:'Ауа сапасы мониторингі — мектеп, кеңсе, үй, балабақша секілді адамдар болатын кеңістіктерде маңызды.'}]],
+
+['С-22','Смарт энергия мониторингі',
+ [['Мақсат','// Тапсырма','SCT-013 ток трансформаторы + ESP32 арқылы электр қуат тұтынуын өлшеу.'],
+  ['Схема','// SCT-013',`SCT-013 шығысы → GPIO34\n(SCT-013 электр сымына кигізіледі)`],
+  ['Код','// EnergyMonitor',`#include <EmonLib.h>\nEnergyMonitor emon;\nemon.current(34, 30);\ndouble Irms = emon.calcIrms(1480);\ndouble watts = Irms * 220;`]],
+ [{q:'SCT-013 нені өлшейді?',opts:['Температура','Вольтаж (кернеу)','Электр сымынан өтетін ток (А)','Батарея деңгейі'],ans:2,exp:'SCT-013 — ток трансформаторы, электр сымынан өтетін айнымалы токты (А) өлшейді.'},
+  {q:'watts = Irms * 220 не есептейді?',opts:['Кедергіні','Шамамен электр қуатын (Вт) = ток × кернеу','Жиілікті','Зарядты'],ans:1,exp:'P = I × V. Қазақстанда 220В стандарт. Қуат (Вт) = ток (А) × 220В.'},
+  {q:'Смарт энергия мониторингі не үшін пайдалы?',opts:['Тек безендіру','Үйдегі қандай аспап қанша ток тұтынатынын білу','Тек дизайн','Тек ойын'],ans:1,exp:'Энергия мониторингі — қандай аспап қанша электр тұтынатынын біліп, шығынды азайтуға мүмкіндік береді.'},
+  {q:'Қазақстанда үй розеткасының стандартты кернеуі?',opts:['110В','220В','380В','12В'],ans:1,exp:'Қазақстан тұрмыстық желі стандарты — 220 Вольт, 50 Герц.'},
+  {q:'EmonLib кітапханасы не үшін?',opts:['Wi-Fi байланысы','Ток трансформаторынан ток пен қуатты оңай есептеу','GPS үшін','Bluetooth үшін'],ans:1,exp:'EmonLib (Energy Monitoring Library) — SCT-013 сияқты ток трансформаторларынан ток, қуат есептеуге арналған кітапхана.'}]],
+
+['С-23','TLS/SSL қауіпсіздік',
+ [['Мақсат','// Тапсырма','ESP32 MQTT байланысын TLS арқылы шифрлап қорғау.'],
+  ['TLS MQTT','// WiFiClientSecure',`#include <WiFiClientSecure.h>\nWiFiClientSecure secureClient;\nsecureClient.setCACert(ca_cert);\nPubSubClient mqtt(secureClient);\nmqtt.setServer("broker.hivemq.com", 8883);`],
+  ['Порттар','// MQTT портлары',`1883 → Шифрланбаған MQTT\n8883 → MQTT over TLS (қауіпсіз)`]],
+ [{q:'TLS не үшін керек?',opts:['Жылдамдықты арттыру','Деректерді шифрлап, тыңдаудан қорғау','Энергия үнемдеу','Жады үлкейту'],ans:1,exp:'TLS — деректерді шифрлайды. Біреу тыңдаса да — тек шифрланған деректер көрінеді, оқи алмайды.'},
+  {q:'Шифрланған MQTT-тің порт нөмірі?',opts:['1883','8883','80','443'],ans:1,exp:'MQTT TLS/SSL үшін 8883 порты. Шифрланбаған кәдімгі MQTT — 1883.'},
+  {q:'WiFiClientSecure кәдімгі WiFiClient-тен айырмашылығы?',opts:['Жылдамырақ','TLS шифрлауды қолдайды (https, MQTT TLS)','Арзанырақ','Оңайырақ'],ans:1,exp:'WiFiClientSecure — TLS/SSL шифрлауды қолдайды. HTTPS немесе MQTT TLS байланысы үшін пайдаланылады.'},
+  {q:'Шифрланбаған MQTT-тің қаупі?',opts:['Ештеңе емес','Деректерді желіде кез-келген адам тыңдап оқи алады','Тек баяу','Тек аз жады'],ans:1,exp:'Шифрланбаған MQTT — деректер ашық жіберіледі. Желіге кіруі бар адам барлық деректерді оқи алады.'},
+  {q:'setCACert() не үшін пайдаланылады?',opts:['Wi-Fi паролі','Сервердің сертификатын тексеру үшін CA сертификатын жүктеу','LED пин орнату','OTA жаңарту'],ans:1,exp:'setCACert() — Certificate Authority (CA) сертификатын жүктейді. Бұл сервердің кім екенін тексеруге мүмкіндік береді.'}]],
+
+['С-24','Docker контейнерлер',
+ [['Мақсат','// Тапсырма','Docker Compose арқылы IoT стегін бір командамен іске қосу.'],
+  ['docker-compose.yml','// Конфиг',`services:\n  mosquitto:\n    image: eclipse-mosquitto:2\n    ports: ["1883:1883"]\n  nodered:\n    image: nodered/node-red\n    ports: ["1880:1880"]\n  grafana:\n    image: grafana/grafana\n    ports: ["3000:3000"]`],
+  ['Командалар','// Docker CLI',`docker-compose up -d    # Іске қосу\ndocker-compose ps       # Күй тексеру\ndocker-compose down     # Тоқтату`]],
+ [{q:'Docker не үшін пайдаланылады?',opts:['Код жазу','Бағдарламаларды (Mosquitto, Grafana) жеңіл орнату және іске қосу','Тек Wi-Fi','LED басқару'],ans:1,exp:'Docker — бағдарламаларды контейнерде оқшауланған түрде іске қосады. Орнату өте оңай.'},
+  {q:'docker-compose up -d командасы не жасайды?',opts:['Барлығын жояды','Барлық сервистерді фонда іске қосады','Логтарды тексереді','Деректерді жүктейді'],ans:1,exp:'docker-compose up -d — docker-compose.yml-дегі барлық сервистерді фонда (-d) іске қосады.'},
+  {q:'docker-compose down не жасайды?',opts:['Жаңартады','Барлық контейнерлерді тоқтатады','Деректерді жояды','Жаңадан іске қосады'],ans:1,exp:'docker-compose down — барлық іске қосылған контейнерлерді тоқтатады.'},
+  {q:'"ports: ["1883:1883"]" нені білдіреді?',opts:['1883 байт деректер','Хост 1883 порты → контейнер 1883 порты (сыртқа ашу)','1883 сек күту','1883 МБ жады'],ans:1,exp:'ports: [хост:контейнер] — хост машинасының портын контейнер портына байлайды. Сыртқы қолжетімділік береді.'},
+  {q:'Docker контейнер нені ұсынады?',opts:['Тек деректер сақтау','Бағдарлама мен оның тәуелділіктерін оқшауланған ортада іске қосу','Тек желі байланысы','Тек CPU']  ,ans:1,exp:'Docker контейнер — бағдарлама, оның тәуелділіктері мен конфигурациясын бір пакетте іске қосады.'}]],
+
+['С-25','Home Assistant смарт үй',
+ [['Мақсат','// Тапсырма','Home Assistant орнатып, ESP32 смарт шам жасау.'],
+  ['ESPHome','// YAML конфиг',`esphome:\n  name: smart-lamp\nesp32:\n  board: esp32dev\nwifi:\n  ssid: "HomeWiFi"\n  password: "12345678"\nlight:\n  - platform: monochromatic\n    name: "Смарт Шам"`],
+  ['Автоматизация','// HA',`trigger: time 20:00\naction: light.turn_on`]],
+ [{q:'Home Assistant нені ұсынады?',opts:['Тек MQTT Broker','Смарт үй автоматизация платформасы — мыңдаған device интеграциясы','Тек Node-RED','Тек Firebase'],ans:1,exp:'Home Assistant — ашық кодты смарт үй платформасы. Мыңдаған device-тарды қосып, автоматизация жасауға болады.'},
+  {q:'ESPHome нені жеңілдетеді?',opts:['Python бағдарламалауды','YAML конфигурациямен код жазбай ESP32 firmware жасауды','Docker орнатуды','Grafana дашбордын'],ans:1,exp:'ESPHome — YAML конфигурация арқылы ESP32/ESP8266 firmware жасайды. Arduino IDE-сіз!'},
+  {q:'Home Assistant Automation дегеніміз не?',opts:['Тек қолмен басқару','Шарт орындалса автоматты әрекет: "кеш 20:00 → шам қосылсын"','Тек дашборд','Тек лог'],ans:1,exp:'Automation — "егер X болса, Y жаса" логикасы. Уақыт, сенсор, кнопка — кез-келген шарт бойынша.'},
+  {q:'ESPHome конфигурациясы қандай форматта?',opts:['JSON','XML','YAML','Python'],ans:2,exp:'ESPHome — YAML форматты конфигурация файлдарын пайдаланады. Оқуға ыңғайлы формат.'},
+  {q:'Смарт үй жүйесінің мысалы?',opts:['Тек компьютер','Автоматты жарық, жылу, қауіпсіздік камерасы, есік құлпы','Тек телевизор','Тек телефон'],ans:1,exp:'Смарт үй — автоматты жарық, жылу реттеу, қауіпсіздік камерасы, ақылды розетка секілді жүйелердің жиынтығы.'}]],
+
+['С-26','Деректер аналитика Python',
+ [['Мақсат','// Тапсырма','IoT сенсор деректерін Python Pandas арқылы талдап, Matplotlib-те визуализациялау.'],
+  ['Pandas','// Деректер жүктеу',`import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv("sensor_data.csv")\nprint(df.head())     # Алғашқы 5 жол`],
+  ['График','// Сызу',`df["temp"].plot()   # Температура графигі\nplt.title("Температура")\nplt.show()`]],
+ [{q:'Pandas не үшін пайдаланылады?',opts:['Веб-сайт жасау','Python-да деректерді кесте ретінде оңай өңдеу және талдау','Wi-Fi байланысы','LED жандыру'],ans:1,exp:'Pandas — Python-да деректерді кесте (DataFrame) ретінде жүктеп, сүзіп, талдауға арналған кітапхана.'},
+  {q:'pd.read_csv("data.csv") не жасайды?',opts:['CSV файлды жазады','CSV файлды Python DataFrame-ге жүктейді','JSON файлды оқиды','Деректерді жояды'],ans:1,exp:'pd.read_csv() — CSV файлдан деректерді Python Pandas DataFrame-ге жүктейді.'},
+  {q:'df["temp"].mean() нені есептейді?',opts:['Ең үлкен мән','Ең кіші мән','Орта арифметикалық мән','Соңғы мән'],ans:2,exp:'mean() — орта арифметикалық мән есептейді. Барлық температура мәндерінің ортасы.'},
+  {q:'plt.show() не жасайды?',opts:['Файл сақтайды','Matplotlib-те жасалған графикті экранда көрсетеді','Деректерді тазалайды','Email жібереді'],ans:1,exp:'plt.show() — Matplotlib-те жасалған сызбаны немесе графикті экранда визуал түрде көрсетеді.'},
+  {q:'Неге IoT деректерін Python-да талдаймыз?',opts:['Ойын жасау','Температура трендін, аномалияларды анықтап, болашақты болжау үшін','Тек текст оқу','Тек файл сақтау'],ans:1,exp:'Python аналитика — деректер тренді, аномалиялар, болжамдар. Мысалы: температура күннен күнге өседі ме?'}]],
+
+['С-27','ML IoT — TensorFlow Lite',
+ [['Мақсат','// Тапсырма','Edge Impulse арқылы сенсор деректерінен ML модель жасап, ESP32-ге экспорттау.'],
+  ['Edge Impulse','// Платформа','1. edgeimpulse.com тіркеліңіз\n2. New Project → Add data\n3. Train Model → Deploy → Arduino Library\n4. ESP32-ге жүктеңіз'],
+  ['Мысал','// Не жасай аламыз?',`Дыбыс тану: "Иә/Жоқ" командаларын тану\nЖест тану: Қозғалыс бойынша анықтау\nАномалия: Сенсор ауытқуын анықтау`]],
+ [{q:'Machine Learning (ML) IoT-та не береді?',opts:['Тек деректер жинайды','Деректерден үйреніп, болжам жасайды (дыбыс тану, аномалия т.б.)','Тек Wi-Fi','Тек дисплей'],ans:1,exp:'ML — деректерден үйреніп, болжам жасайды. Мысалы: дыбысты немесе жестті тануға, аномалия анықтауға.'},
+  {q:'Edge AI нені білдіреді?',opts:['Тек бұлтта AI','ML моделін интернетсіз тікелей ESP32-де іске қосу','Тек смартфонда','Тек серверде'],ans:1,exp:'Edge AI — ML моделін бұлтқа жібермей, ESP32 сияқты жергілікті device-та іске қосу. Интернет қажет емес!'},
+  {q:'TensorFlow Lite нені ұсынады?',opts:['Толық TensorFlow','Мобил/микроконтроллерге арналған жеңілдетілген ML модельдер','Тек Python','Тек GPU'],ans:1,exp:'TensorFlow Lite — ESP32, Arduino сияқты шектеулі ресурсты device-тарда ML модельдерін іске қосуға арналған.'},
+  {q:'Edge Impulse платформасы не береді?',opts:['Тек деректер сақтайды','ML моделін жасап, Arduino кітапхана ретінде экспорттауды жеңілдетеді','Тек сенсор сатады','Тек бұлт сервері'],ans:1,exp:'Edge Impulse — деректер жинаудан, модель оқытудан, ESP32-ге экспорттауға дейінгі барлық процесті бір жерде жасайды.'},
+  {q:'ESP32-де ML модельдерін іске қосудың артықшылығы?',opts:['Тек арзан','Интернетсіз жұмыс, жылдам жауап, жеке деректер қорғалады','Тек жылдам','Тек үлкен'],ans:1,exp:'Edge AI артықшылығы: интернет қажет емес, latency аз, деректер сыртқа шықпайды.'}]],
+
+['С-28','LoRaWAN желісі',
+ [['Мақсат','// Тапсырма','LoRa модулін ESP32-ге қосып, The Things Network (TTN) арқылы деректер жіберу.'],
+  ['Схема','// SX1276 модулі',`SX1276: SCK→18, MISO→19, MOSI→23, NSS→5`],
+  ['TTN','// The Things Network',`1. thethingsnetwork.org тіркеліңіз\n2. Application жасаңыз\n3. Device қосыңыз\n4. Keys алыңыз (AppEUI, DevEUI, AppKey)`]],
+ [{q:'LoRaWAN нені береді?',opts:['Жоғары жылдамдық','Ұзақ қашықтыққа (10-15 км) аз энергиямен деректер жіберу','Ең арзан модуль','Ең кең тараған'],ans:1,exp:'LoRaWAN — Long Range WAN. 10-15 км қашықтыққа аз энергиямен жіберу. Батарея жылдар жұмыс жасайды!'},
+  {q:'The Things Network (TTN) нені береді?',opts:['Тегін Wi-Fi','Тегін LoRaWAN бұлт инфрақұрылымы — деректер қабылдау, сақтау','Тегін SIM','Тегін GPS'],ans:1,exp:'TTN — тегін ашық LoRaWAN бұлт платформасы. Gateway желісі мен деректер серверін ұсынады.'},
+  {q:'LoRaWAN деректер жылдамдығы Wi-Fi-мен салыстырғанда?',opts:['Wi-Fi-дан жылдамырақ','Wi-Fi-дан баяу, бірақ қашықтық пен батарея артық','Бірдей','Wi-Fi жоқта ғана жұмыс жасайды'],ans:1,exp:'LoRaWAN — бірнеше кбит/с ғана, Wi-Fi 100 Мбит/с. Бірақ LoRaWAN 10-15 км жетеді, батарея жылдар.'},
+  {q:'LoRaWAN қандай жобаларда тиімді?',opts:['Видео стриминг','Ауыл жерінде, алыс нысандарда батарея сенсорлар','Тек ғимарат ішінде','Жоғары жылдамдықты жоба'],ans:1,exp:'LoRaWAN — алыс ауыл жерлері, суару жүйесі, ауа сапасы, активті бақылау секілді батарея жобаларда тиімді.'},
+  {q:'LoRa және Wi-Fi: қайсысы аз энергия тұтынады?',opts:['Wi-Fi аз','LoRa аз — батарея жылдар жұмыс жасай алады','Бірдей','Bluetooth аз'],ans:1,exp:'LoRa өте аз энергия тұтынады. Батарея жобаларында Wi-Fi-ға қарағанда 100 есе тиімді.'}]],
+
+['С-29','Смарт үй — Қорытынды жоба',
+ [['Мақсат','// Толық жоба','Барлық үйренгендеріңізді біріктіріп, смарт үй жүйесін жасаңыз: температура, қозғалыс, жарық + дашборд + Telegram.'],
+  ['Компоненттер','// Тізім',`DHT22    → Температура + ылғалдылық\nPIR      → Қозғалыс детектор\nLDR      → Жарық деңгейі\nРеле     → Шам/желдеткіш басқару\nESP32    → Орталық контроллер`],
+  ['Архитектура','// Жүйе',`ESP32 → MQTT → Mosquitto → Node-RED\n  → InfluxDB → Grafana → Telegram`]],
+ [{q:'Смарт үй жүйесінде ESP32 қандай рөл атқарады?',opts:['Тек дисплей','Барлық сенсорларды оқып, деректерді MQTT арқылы жіберетін орталық контроллер','Тек батарея','Тек WiFi роутер'],ans:1,exp:'ESP32 — смарт үй жүйесінің орталығы: сенсорлар оқиды, реле басқарады, деректер жібереді.'},
+  {q:'PIR сенсоры не анықтайды?',opts:['Температура','Жарық деңгейі','Адам немесе жылы объектінің қозғалысы','CO2 деңгейі'],ans:2,exp:'PIR — Passive Infrared сенсоры, адамның немесе жылы объектінің қозғалысын анықтайды.'},
+  {q:'MQTT топик "smarthome/room1/temp" нені білдіреді?',opts:['IP мекенжайы','Смарт үй, 1-бөлме, температура деректері','Пароль','Файл жолы'],ans:1,exp:'MQTT топик иерархиясы — "smarthome/room1/temp": смарт үй → 1-бөлме → температура.'},
+  {q:'Grafana смарт үй жүйесінде не үшін?',opts:['Деректер жіберу','Сенсор деректерін график, дашборд ретінде визуализациялау','Файл сақтау','Email жіберу'],ans:1,exp:'Grafana — температура, ылғалдылық, қозғалыс деректерін дашборд, график ретінде нақты уақытта көрсетеді.'},
+  {q:'Telegram Bot смарт үйде не үшін?',opts:['Файл сақтау','Температура асса немесе қозғалыс болса хабарлама алу','Деректер базасы','Картография'],ans:1,exp:'Telegram Bot — смарт үй оқиғалары туралы хабарлама жіберуге: "Қозғалыс анықталды!", "Температура 30°C-тан асты!"'}]],
+
+['С-30','Дипломдық жоба қорғау',
+ [['Мақсат','// Финал','Курс барысында жасалған жобаны ресімдеп, таныстырыңыз. Техникалық документация + Live Demo + GitHub.'],
+  ['Жоба талаптары','// Не керек?',`1. GitHub repository (README + схема + код)\n2. Grafana немесе веб-дашборд скриншоты\n3. 3-5 минуттық демо видео\n4. Техникалық сипаттама`],
+  ['Бағалау','// Критерийлер',`Жұмыс жасайтын демо → 40 ұпай\nКод + GitHub         → 20 ұпай\nДокументация         → 20 ұпай\nТаныстыру           → 20 ұпай`]],
+ [{q:'IoT жобасын GitHub-та ресімдеу неге маңызды?',opts:['Тек сақтаңыз','Жұмысқа орналасқанда немесе оқуда нәтижелерді ортақ пайдалануға (portfolio)','Тек өзіңізге','Тек мұғалімге'],ans:1,exp:'GitHub portfolio — жұмысқа орналасқанда немесе конкурста жобаңызды ортақ пайдаланып көрсетуге мүмкіндік береді.'},
+  {q:'Live Demo нені көрсетеді?',opts:['Тек слайдтар','Жоба нақты уақытта жұмыс жасап тұрғанын демонстрациялайды','Тек схема','Тек код'],ans:1,exp:'Live Demo — жоба іс жүзінде жұмыс жасап тұрғанын: сенсор, дашборд, автоматизация — нақты уақытта.'},
+  {q:'README.md файлы жобада не үшін?',opts:['Тек автор аты','Жоба сипаттамасы, орнату нұсқаулары, скриншоттар — жобаны түсіндіру үшін','Тек лицензия','Тек кодтар'],ans:1,exp:'README.md — жобаның "бет парағы": не жасайды, қалай орнатылады, қандай компоненттер — бәрі осында.'},
+  {q:'Жоба қорғауда ең маңызды бөлім?',opts:['Тек теория айту','Жұмыс жасайтын демо — іске асырылған нақты жоба','Тек сызба','Тек компоненттер тізімі'],ans:1,exp:'Жұмыс жасайтын демо — ең маңызды. Теория жазу оңай, бірақ іске асырылған жоба тәжірибені дәлелдейді.'},
+  {q:'Курс бойы не үйрендік?',opts:['Тек теория','IoT, Arduino, ESP32, MQTT, бұлт платформалары — нақты жобалар жасауды','Тек Python','Тек дизайн'],ans:1,exp:'Курс — IoT негіздерінен бастап, сенсорлар, ESP32, MQTT, Firebase, Grafana, ML-ге дейін кешенді білім береді.'}]]
+].map(([num,title,sections,quiz])=>{
+  const content=sections.map(([sec,t,code])=>({
+    kind:sec.includes('Мақсат')||sec.includes('Кітапхана')||sec.includes('Тест')||sec.includes('Тесте')?'text':
+         sec.includes('Деңгейлер')||sec.includes('Бот жасау')||sec.includes('Орнату')||sec.includes('Flow')||sec.includes('Жоба')||sec.includes('Бағалау')||sec.includes('Компоненттер')||sec.includes('Архитектура')||sec.includes('Схема')||sec.includes('INPUT_PULLUP')||sec.includes('Edge Impulse')?'code':'code',
+    title:t,body:sec.includes('Мақсат')?code:undefined,code:sec.includes('Мақсат')?undefined:code
+  })).map(s=>({kind:'code',title:s.title,code:s.body||s.code}));
+  return {id:`s${num.replace('С-','')}`,type:'seminar',num,title,content,quiz};
+})
+];
+
+// Fix: convert seminar text sections properly
+LESSONS.forEach(l=>{
+  if(l.type==='seminar'){
+    l.content = l.content.map(c=>({...c,kind:'code'}));
+  }
+});
+
+// ============================================================
+// STATE & STORAGE
+// ============================================================
+let state={user:null,completed:{},quizScores:{},quizTimes:{},currentId:null};
+function save(){try{localStorage.setItem('iot_app',JSON.stringify(state));}catch(e){}}
+function load(){try{const s=localStorage.getItem('iot_app');if(s)state=JSON.parse(s);}catch(e){}}
+
+// ============================================================
+// AUTH
+// ============================================================
+function switchAuthTab(tab,btn){
+  document.querySelectorAll('.auth-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('form-login').style.display=tab==='login'?'block':'none';
+  document.getElementById('form-register').style.display=tab==='register'?'block':'none';
+}
+
+function doRegister(){
+  const name=document.getElementById('rg-name').value.trim();
+  const email=document.getElementById('rg-email').value.trim();
+  const pass=document.getElementById('rg-pass').value;
+  const pass2=document.getElementById('rg-pass2').value;
+  const err=document.getElementById('rg-error');
+  const ok=document.getElementById('rg-ok');
+  err.style.display='none';ok.style.display='none';
+  if(!name){err.textContent='Аты-жөніңізді енгізіңіз';err.style.display='block';return;}
+  if(!email.includes('@')){err.textContent='Дұрыс email енгізіңіз';err.style.display='block';return;}
+  if(pass.length<6){err.textContent='Пароль кемінде 6 таңба';err.style.display='block';return;}
+  if(pass!==pass2){err.textContent='Парольдер сәйкес емес';err.style.display='block';return;}
+  const users=JSON.parse(localStorage.getItem('iot_users')||'[]');
+  if(users.find(u=>u.email===email)){err.textContent='Бұл email тіркелген';err.style.display='block';return;}
+  users.push({name,email,pass,regTime:new Date().toLocaleString('kk-KZ')});
+  localStorage.setItem('iot_users',JSON.stringify(users));
+  ok.textContent='✅ Тіркелу сәтті! Кіруге болады.';ok.style.display='block';
+  setTimeout(()=>switchAuthTab('login',document.querySelectorAll('.auth-tab')[0]),1500);
+}
+
+function doLogin(){
+  const email=document.getElementById('li-email').value.trim();
+  const pass=document.getElementById('li-pass').value;
+  const err=document.getElementById('li-error');
+  err.style.display='none';
+  if(!email||!pass){err.textContent='Барлық өрісті толтырыңыз';err.style.display='block';return;}
+  // Admin login
+  if(email===ADMIN_EMAIL&&pass===ADMIN_PASS){
+    state.user={name:'Хамроев Бабур',email:ADMIN_EMAIL,isAdmin:true};
+    save();enterApp();return;
+  }
+  const users=JSON.parse(localStorage.getItem('iot_users')||'[]');
+  const user=users.find(u=>u.email===email&&u.pass===pass);
+  if(!user){err.textContent='Email немесе пароль қате';err.style.display='block';return;}
+  // save last login
+  const idx=users.findIndex(u=>u.email===email);
+  users[idx].lastLogin=new Date().toLocaleString('kk-KZ');
+  localStorage.setItem('iot_users',JSON.stringify(users));
+  state.user={name:user.name,email:user.email,isAdmin:false};
+  if(!state.completed)state.completed={};
+  if(!state.quizScores)state.quizScores={};
+  save();enterApp();
+}
+
+function doLogout(){
+  state.user=null;save();
+  document.getElementById('page-main').classList.remove('active');
+  document.getElementById('page-admin').classList.remove('active');
+  document.getElementById('page-auth').classList.add('active');
+}
+
+function enterApp(){
+  document.getElementById('page-auth').classList.remove('active');
+  document.getElementById('page-admin').classList.remove('active');
+  document.getElementById('page-main').classList.add('active');
+  document.getElementById('t-ava').textContent=state.user.name[0].toUpperCase();
+  document.getElementById('t-uname').textContent=state.user.name.split(' ')[0];
+  document.getElementById('t-admin-btn').style.display=state.user.isAdmin?'block':'none';
+  buildSidebar();updateDashboard();showView('dashboard');
+}
+
+// ============================================================
+// SIDEBAR
+// ============================================================
+function buildSidebar(){
+  const sb=document.getElementById('sidebar');
+  const lecs=LESSONS.filter(l=>l.type==='lecture');
+  const sems=LESSONS.filter(l=>l.type==='seminar');
+  function grp(title,lessons,color,icon){
+    const g=document.createElement('div');g.className='sb-group open';
+    const h=document.createElement('div');h.className='sb-group-hdr';
+    h.style.color=color;
+    h.innerHTML=`${icon} ${title}<span class="sb-group-arrow">▼</span>`;
+    h.onclick=()=>g.classList.toggle('open');
+    const list=document.createElement('div');list.className='sb-lessons';
+    lessons.forEach(l=>{
+      const item=document.createElement('div');
+      item.className='sb-item'+(state.completed[l.id]?' done':'')+(state.currentId===l.id?' active':'');
+      item.dataset.id=l.id;
+      item.innerHTML=`<span class="s-ck">${state.completed[l.id]?'✓':'○'}</span><span class="s-n">${l.num}</span><span class="s-t">${l.title}</span>`;
+      item.onclick=()=>openLesson(l.id);
+      list.appendChild(item);
+    });
+    g.appendChild(h);g.appendChild(list);return g;
+  }
+  sb.innerHTML='<div style="font-size:10px;font-weight:800;letter-spacing:2px;color:#94a3b8;padding:12px 18px 6px;text-transform:uppercase;">КУРС МАЗМҰНЫ</div>';
+  sb.appendChild(grp('Лекциялар (15)',lecs,'var(--blue)','📖'));
+  sb.appendChild(grp('Семинарлар (30)',sems,'var(--green)','⚡'));
+}
+
+function refreshSidebar(){
+  document.querySelectorAll('.sb-item').forEach(el=>{
+    const id=el.dataset.id;
+    el.classList.toggle('active',id===state.currentId);
+    el.classList.toggle('done',!!state.completed[id]);
+    el.querySelector('.s-ck').textContent=state.completed[id]?'✓':'○';
+  });
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function updateDashboard(){
+  const done=Object.values(state.completed).filter(Boolean).length;
+  const total=LESSONS.length;
+  const pct=Math.round(done/total*100);
+  const scores=Object.values(state.quizScores||{});
+  const totalScore=scores.reduce((a,b)=>a+b,0);
+  document.getElementById('view-dashboard').innerHTML=`
+  <div class="dash-header">
+    <div class="dash-tag">Оқу порталы // 2024–2025</div>
+    <div class="dash-title">Смарт Құрылғыларды<br><span class="blue">Бағдарламалау</span></div>
+    <p class="dash-desc">IoT, Arduino, ESP32, MQTT, Бұлт платформалары — теориядан практикаға.</p>
+  </div>
+  <div class="dash-stats">
+    <div class="d-stat"><div class="d-num blue">${done}</div><div class="d-lbl">Аяқталды</div></div>
+    <div class="d-stat"><div class="d-num" style="color:var(--text)">${total}</div><div class="d-lbl">Жалпы сабақ</div></div>
+    <div class="d-stat"><div class="d-num green">${pct}%</div><div class="d-lbl">Прогресс</div></div>
+    <div class="d-stat"><div class="d-num" style="color:var(--purple)">${totalScore}</div><div class="d-lbl">Тест ұпайы</div></div>
+  </div>
+  <div class="dash-continue" onclick="continueLesson()">
+    <div class="dc-icon">▶️</div>
+    <div class="dc-body">
+      <div class="dc-lbl">// жалғастыру</div>
+      <div class="dc-title">${(LESSONS.find(l=>!state.completed[l.id])||{title:'Курс аяқталды!'}).title}</div>
+      <div class="dc-sub">${(LESSONS.find(l=>!state.completed[l.id])||{num:'🎉'}).num} — ${done===total?'Барлық сабақ аяқталды':'Жалғастыру үшін басыңыз'}</div>
+    </div>
+    <div class="dc-arrow">→</div>
+  </div>
+  <div style="background:var(--white);border-radius:16px;padding:24px;box-shadow:var(--shadow);">
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:16px;">📊 Прогресс жолағы</div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text3);margin-bottom:8px;"><span>Лекциялар</span><span>${LESSONS.filter(l=>l.type==='lecture'&&state.completed[l.id]).length}/15</span></div>
+    <div style="height:10px;background:var(--bg2);border-radius:5px;margin-bottom:16px;overflow:hidden;"><div style="height:100%;width:${Math.round(LESSONS.filter(l=>l.type==='lecture'&&state.completed[l.id]).length/15*100)}%;background:linear-gradient(90deg,var(--blue),var(--sky));border-radius:5px;transition:width .5s;"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text3);margin-bottom:8px;"><span>Семинарлар</span><span>${LESSONS.filter(l=>l.type==='seminar'&&state.completed[l.id]).length}/30</span></div>
+    <div style="height:10px;background:var(--bg2);border-radius:5px;overflow:hidden;"><div style="height:100%;width:${Math.round(LESSONS.filter(l=>l.type==='seminar'&&state.completed[l.id]).length/30*100)}%;background:linear-gradient(90deg,var(--green),#34d399);border-radius:5px;transition:width .5s;"></div></div>
+  </div>`;
+  document.getElementById('top-prog-fill').style.width=pct+'%';
+  document.getElementById('top-prog-txt').textContent=`${done}/${total}`;
+}
+
+function continueLesson(){
+  const next=LESSONS.find(l=>!state.completed[l.id]);
+  if(next)openLesson(next.id);
+}
+
+// ============================================================
+// LESSON
+// ============================================================
+function openLesson(id){
+  const l=LESSONS.find(x=>x.id===id);if(!l)return;
+  state.currentId=id;save();refreshSidebar();
+  document.getElementById('view-dashboard').style.display='none';
+  document.getElementById('view-lesson').style.display='block';
+  document.querySelectorAll('.t-nav-btn').forEach(b=>b.classList.remove('active'));
+  renderLesson(l);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderLesson(l){
+  const isLec=l.type==='lecture';
+  const all=LESSONS,idx=all.findIndex(x=>x.id===l.id);
+  const prev=idx>0?all[idx-1]:null;
+  const done=state.completed[l.id];
+  let html=`
+  <div class="lesson-breadcrumb">
+    <span onclick="showView('dashboard')">🏠 Басты бет</span>
+    <span class="sep">/</span>
+    <span>${isLec?'📖 Лекциялар':'⚡ Семинарлар'}</span>
+    <span class="sep">/</span>
+    <span style="color:var(--text)">${l.num}</span>
+  </div>
+  <div class="lesson-type-badge ${isLec?'ltb-lec':'ltb-sem'}">${isLec?'📖 Лекция':'⚡ Семинар'}</div>
+  <div class="lesson-title">${l.title}</div>
+  ${done?'<div class="done-badge">✅ Сабақ аяқталды — тест өтілді!</div>':''}
+  <div class="lesson-body">`;
+
+  l.content.forEach(sec=>{
+    if(sec.kind==='text'){
+      html+=`<div class="lesson-section">
+        <div class="lesson-sec-title">${sec.title||''}</div>
+        <div class="lesson-text">${(sec.body||'').replace(/\n/g,'<br>')}</div>
+      </div>`;
+    } else if(sec.kind==='list'){
+      html+=`<div class="lesson-section">
+        <div class="lesson-sec-title ${sec.color==='green'?'green':''}">${sec.title||''}</div>
+        <ul class="lesson-list ${sec.color==='green'?'green':''}">${(sec.items||[]).map(i=>`<li>${i}</li>`).join('')}</ul>
+      </div>`;
+    } else if(sec.kind==='code'){
+      html+=`<div class="lesson-section">
+        <div class="lesson-sec-title">${sec.title||''}</div>
+        <div class="code-block">${(sec.code||'').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+      </div>`;
+    } else if(sec.kind==='info'){
+      html+=`<div class="info-box ${sec.color==='green'?'green':sec.color==='orange'?'orange':'blue'}">
+        <div class="info-icon">${sec.icon||'💡'}</div>
+        <div class="info-content">${sec.body||''}</div>
+      </div>`;
+    }
+  });
+
+  html+=`</div>
+  <div class="lesson-nav-btns" style="margin:20px 0;">
+    ${prev?`<button class="btn-prev" onclick="openLesson('${prev.id}')">← ${prev.num}</button>`:'<div></div>'}
+    <button class="btn-quiz-go" onclick="startQuiz('${l.id}')">📝 Тестке өту →</button>
+  </div>`;
+  html+=renderQuizHTML(l);
+  document.getElementById('view-lesson').innerHTML=html;
+}
+
+function renderQuizHTML(l){
+  return `<div class="quiz-section" id="quiz-${l.id}">
+    <div class="quiz-header">
+      <div class="quiz-icon-box">🧪</div>
+      <div><div class="quiz-h">Білімді тексеру</div><div class="quiz-sub">// ${l.quiz.length} сұрақ · ${l.num}</div></div>
+    </div>
+    <div id="qbody-${l.id}">
+      <div style="text-align:center;padding:24px;">
+        <div style="font-size:40px;margin-bottom:12px;">📋</div>
+        <div style="font-size:16px;font-weight:700;color:var(--text2);margin-bottom:20px;">Сабақты оқып шыққаннан кейін тест тапсырыңыз</div>
+        <button class="btn-quiz-go" onclick="startQuiz('${l.id}')">Тестті бастау →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+let qState={};
+function startQuiz(lid){
+  qState[lid]={idx:0,score:0,answered:false};
+  document.getElementById(`quiz-${lid}`)?.scrollIntoView({behavior:'smooth'});
+  renderQ(lid);
+}
+
+function renderQ(lid){
+  const l=LESSONS.find(x=>x.id===lid);
+  const qs=qState[lid];
+  const q=l.quiz[qs.idx];
+  const pct=Math.round(qs.idx/l.quiz.length*100);
+  const ltrs=['A','B','C','D'];
+  document.getElementById(`qbody-${lid}`).innerHTML=`
+  <div class="quiz-prog-row"><span>Сұрақ ${qs.idx+1} / ${l.quiz.length}</span><span>${pct}% аяқталды</span></div>
+  <div class="quiz-prog-bar"><div class="quiz-prog-fill" style="width:${pct}%"></div></div>
+  <div class="q-text">${q.q}</div>
+  <div class="q-options" id="qopts-${lid}">${q.opts.map((o,i)=>`
+    <div class="q-opt" id="qo-${lid}-${i}" onclick="selectOpt(${i},'${lid}')">
+      <div class="q-letter">${ltrs[i]}</div>
+      <div class="q-opt-text">${o}</div>
+    </div>`).join('')}
+  </div>
+  <div class="q-feedback" id="qfb-${lid}"></div>
+  <div class="quiz-nav">
+    <button class="btn-q-next" id="qnext-${lid}" onclick="nextQ('${lid}')">
+      ${qs.idx<l.quiz.length-1?'Келесі сұрақ →':'Нәтижені көру →'}
+    </button>
+  </div>`;
+}
+
+function selectOpt(i,lid){
+  const qs=qState[lid];
+  if(qs.answered)return;
+  qs.answered=true;
+  const l=LESSONS.find(x=>x.id===lid);
+  const q=l.quiz[qs.idx];
+  const ok=q.ans===i;
+  if(ok)qs.score++;
+  document.querySelectorAll(`#qopts-${lid} .q-opt`).forEach((el,j)=>{
+    el.classList.add('disabled');
+    if(j===q.ans)el.classList.add('correct');
+    if(j===i&&!ok)el.classList.add('wrong');
+  });
+  const fb=document.getElementById(`qfb-${lid}`);
+  fb.className='q-feedback show '+(ok?'ok':'no');
+  fb.innerHTML=(ok?'✅ <strong>Дұрыс!</strong> ':'❌ <strong>Қате.</strong> ')+q.exp;
+  document.getElementById(`qnext-${lid}`).classList.add('show');
+}
+
+function nextQ(lid){
+  const qs=qState[lid];
+  qs.idx++;qs.answered=false;
+  const l=LESSONS.find(x=>x.id===lid);
+  if(qs.idx<l.quiz.length){renderQ(lid);}
+  else{showResult(lid);}
+}
+
+function showResult(lid){
+  const qs=qState[lid];
+  const l=LESSONS.find(x=>x.id===lid);
+  const total=l.quiz.length,score=qs.score,pct=Math.round(score/total*100);
+  if(!state.quizScores)state.quizScores={};
+  state.quizScores[lid]=Math.max(state.quizScores[lid]||0,score);
+  if(pct>=60)state.completed[lid]=true;
+  // Save to admin log
+  const log=JSON.parse(localStorage.getItem('iot_quiz_log')||'[]');
+  log.push({user:state.user.name,email:state.user.email,lessonId:lid,lessonTitle:l.title,lessonNum:l.num,score,total,pct,time:new Date().toLocaleString('kk-KZ')});
+  localStorage.setItem('iot_quiz_log',JSON.stringify(log));
+  save();updateDashboard();refreshSidebar();
+  const cls=pct>=80?'great':pct>=60?'ok':'bad';
+  const msg=pct>=80?'🎉 Керемет! Сабақ аяқталды!':pct>=60?'👍 Жақсы! Сабақ есепке алынды.':'💪 60% керек. Қайталаңыз!';
+  const next=LESSONS.find(x=>!state.completed[x.id]);
+  document.getElementById(`qbody-${lid}`).innerHTML=`
+  <div class="quiz-result show">
+    <div class="qr-circle ${cls}">${score}/${total}</div>
+    <div style="font-size:15px;color:var(--text3);font-weight:700;margin-bottom:12px;">${pct}% дұрыс жауап</div>
+    <div class="qr-msg ${cls}">${msg}</div>
+    <div class="qr-btns">
+      <button class="btn-retry" onclick="startQuiz('${lid}')">🔄 Қайталау</button>
+      ${next?`<button class="btn-next-l" onclick="openLesson('${next.id}')">→ ${next.num}</button>`:`<button class="btn-next-l" onclick="showView('dashboard')">🏠 Бас бетке</button>`}
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// VIEWS
+// ============================================================
+function showView(name,btn){
+  document.getElementById('view-dashboard').style.display='none';
+  document.getElementById('view-lesson').style.display='none';
+  if(btn){document.querySelectorAll('.t-nav-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+  if(name==='dashboard'){
+    document.getElementById('view-dashboard').style.display='block';
+    updateDashboard();
+    document.querySelectorAll('.t-nav-btn')[0]?.classList.add('active');
+  } else if(name==='lectures-go'){
+    openLesson(LESSONS.filter(l=>l.type==='lecture')[0].id);
+  } else if(name==='seminars-go'){
+    openLesson(LESSONS.filter(l=>l.type==='seminar')[0].id);
+  }
+}
+
+function switchView(n,btn){showView(n,btn);}
+
+// ============================================================
+// ADMIN PANEL
+// ============================================================
+function openAdmin(){
+  document.getElementById('page-main').classList.remove('active');
+  document.getElementById('page-admin').classList.add('active');
+  renderAdmin();
+}
+
+function closeAdmin(){
+  document.getElementById('page-admin').classList.remove('active');
+  document.getElementById('page-main').classList.add('active');
+}
+
+function renderAdmin(){
+  const users=JSON.parse(localStorage.getItem('iot_users')||'[]');
+  const log=JSON.parse(localStorage.getItem('iot_quiz_log')||'[]');
+  const allStates=[];
+  users.forEach(u=>{
+    try{const s=JSON.parse(localStorage.getItem('iot_app')||'{}');allStates.push({email:u.email,s});}catch(e){}
+  });
+
+  // Stats
+  const totalUsers=users.length;
+  const totalAttempts=log.length;
+  const avgScore=log.length?Math.round(log.reduce((a,b)=>a+b.pct,0)/log.length):0;
+  const passed=log.filter(l=>l.pct>=60).length;
+  document.getElementById('admin-stats').innerHTML=`
+    <div class="a-stat"><div class="a-stat-num" style="color:var(--blue)">${totalUsers}</div><div class="a-stat-lbl">Тіркелген пайдаланушылар</div></div>
+    <div class="a-stat"><div class="a-stat-num" style="color:var(--green)">${totalAttempts}</div><div class="a-stat-lbl">Жалпы тест тапсырулар</div></div>
+    <div class="a-stat"><div class="a-stat-num" style="color:var(--orange)">${avgScore}%</div><div class="a-stat-lbl">Орташа балл</div></div>
+    <div class="a-stat"><div class="a-stat-num" style="color:var(--purple)">${passed}</div><div class="a-stat-lbl">Өткен тесттер (≥60%)</div></div>`;
+
+  // Users table
+  const tbody=document.getElementById('admin-users-body');
+  if(users.length===0){
+    tbody.innerHTML='<tr class="empty-row"><td colspan="7">Тіркелген пайдаланушылар жоқ</td></tr>';
+  } else {
+    tbody.innerHTML=users.map((u,i)=>{
+      const userLog=log.filter(l=>l.email===u.email);
+      const completed=userLog.filter(l=>l.pct>=60).length;
+      const bestScore=userLog.length?Math.max(...userLog.map(l=>l.pct)):0;
+      return `<tr>
+        <td>${i+1}</td>
+        <td><strong>${u.name}</strong></td>
+        <td>${u.email}</td>
+        <td>${u.regTime||'—'}</td>
+        <td><span class="badge badge-blue">${completed} сабақ</span></td>
+        <td><span class="badge ${bestScore>=80?'badge-green':bestScore>=60?'badge-orange':'badge-red'}">${bestScore}%</span></td>
+        <td>${u.lastLogin||'—'}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Quiz log table
+  const sbody=document.getElementById('admin-scores-body');
+  if(log.length===0){
+    sbody.innerHTML='<tr class="empty-row"><td colspan="6">Тест нәтижелері жоқ</td></tr>';
+  } else {
+    sbody.innerHTML=[...log].reverse().map((l,i)=>`<tr>
+      <td>${i+1}</td>
+      <td><strong>${l.user}</strong></td>
+      <td><span class="badge badge-blue">${l.lessonNum}</span> ${l.lessonTitle}</td>
+      <td>${l.score}/${l.total}</td>
+      <td><span class="badge ${l.pct>=80?'badge-green':l.pct>=60?'badge-orange':'badge-red'}">${l.pct}%</span></td>
+      <td>${l.time}</td>
+    </tr>`).join('');
+  }
+}
+
+// ============================================================
+// INIT
+// ============================================================
+load();
+if(state.user)enterApp();
+</script>
+</body>
+</html>
